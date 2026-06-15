@@ -2,7 +2,6 @@
 
 SkyNav AI is a research-oriented web platform for autonomous drone navigation, logistics mission monitoring, and runtime safety visualisation. The system integrates Deep Reinforcement Learning (DRL), JSON-based simulation data, FastAPI backend services, and HTML dashboard interfaces to demonstrate how autonomous drones can be monitored, evaluated, and controlled in dynamic urban environments.
 
-This repository contains the system integration and dashboard prototype for the capstone project:
 
 **Deep Reinforcement Learning-Based Autonomous Drone Navigation in Dynamic Environments**
 
@@ -319,24 +318,11 @@ data/users.json
 
 is ignored by Git and should not be uploaded because it may contain user emails and passwords. In a production system, authentication should be implemented with hashed passwords, database storage, and proper access control.
 
----
 
-## 11. Current Prototype Scope
-
-This version is a system integration and visualisation prototype. It focuses on connecting replay data, model output, safety filtering, backend APIs, dashboard pages, and the company delivery portal.
-
-Current limitations:
-
-* The frontend is implemented with static HTML/CSS/JavaScript rather than a modern frontend framework.
-* The authentication module is for demonstration only.
-* Passwords should not be stored in plain JSON in production.
-* The current simulation workflow is mainly JSON/replay driven.
-* Real-time AirSim integration can be added in future versions.
-* Large model files should be managed separately or through Git LFS.
 
 ---
 
-## 12. Future Improvements
+## 11. Future Improvements
 
 * Add real-time AirSim integration
 * Improve authentication and user management
@@ -350,7 +336,7 @@ Current limitations:
 
 ---
 
-## 13. Technology Stack
+## 12. Technology Stack
 
 * Python
 * FastAPI
@@ -365,8 +351,4 @@ Current limitations:
 
 ---
 
-## 14. Team Context
 
-This project was developed as part of a capstone project on DRL-based autonomous drone navigation in dynamic environments.
-
-The system demonstrates the integration of drone simulation data, PPO-based action output, runtime safety filtering, training evaluation, robustness testing, and logistics mission monitoring.
