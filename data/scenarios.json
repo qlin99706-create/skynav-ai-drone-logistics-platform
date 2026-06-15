@@ -1,0 +1,87 @@
+{
+    "type": "scenario.dataset",
+    "summary": {
+        "total_scenarios": 3,
+        "train": 3,
+        "test": 0
+    },
+    "scenarios": [
+        {
+            "scenario_id": "SCN-URB-TR-001",
+            "map_code": "T1",
+            "split": "Train",
+            "map_type": "Urban",
+            "map_name": "Training Map 1",
+            "description": "Urban training map with static obstacles for basic drone navigation.",
+            "difficulty": "Easy",
+            "obstacle_density": "Low",
+            "wind_level": "None",
+            "goal_mode": "Static/Random",
+            "route_type": "Short Route",
+            "episodes": 120,
+            "status": "Ready",
+            "map_version": "blocks_t1_v1",
+            "config_version": "cfg_t1_v1",
+            "seed": 42,
+            "map_image": "assets/maps/t1_map.png",
+            "start_position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -5.0
+            }
+        },
+        {
+            "scenario_id": "SCN-URB-TR-002",
+            "map_code": "T2",
+            "split": "Train",
+            "map_type": "Urban",
+            "map_name": "Training Map 2",
+            "description": "Urban training map with a different obstacle layout for navigation testing.",
+            "difficulty": "Medium",
+            "obstacle_density": "Medium",
+            "wind_level": "None",
+            "goal_mode": "Static/Random",
+            "route_type": "Medium Route",
+            "episodes": 120,
+            "status": "Ready",
+            "map_version": "blocks_t2_v1",
+            "config_version": "cfg_t2_v1",
+            "seed": 43,
+
+           "map_image": "assets/maps/t2_map.png",
+           "map_video": "assets/videos/t2_demo.mp4",
+           "start_position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -5.0
+            }
+        },
+        {
+            "scenario_id": "SCN-URB-TR-003",
+            "map_code": "T3",
+            "split": "Train",
+            "map_type": "Urban",
+            "map_name": "Training Map 3",
+            "description": "Urban training map with higher obstacle complexity for advanced navigation.",
+            "difficulty": "Hard",
+            "obstacle_density": "High",
+            "wind_level": "Low",
+            "goal_mode": "Static/Random",
+            "route_type": "Long Route",
+            "episodes": 120,
+            "status": "Ready",
+            "map_version": "blocks_t3_v1",
+            "config_version": "cfg_t3_v1",
+            "seed": 44,
+
+            "map_image": "assets/maps/t3_map.png",
+"map_video": "assets/videos/t3_demo.mp4",
+"start_position": {
+
+                "x": 0.0,
+                "y": 0.0,
+                "z": -5.0
+            }
+        }
+    ]
+}

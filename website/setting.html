@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Settings - DRL Drone Navigation System</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=5">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .mk-container {
+            display: grid;
+            grid-template-rows: 60px 1fr;
+            grid-template-columns: 180px 1fr;
+            height: 100vh;
+        }
+        
+        /* Top Bar */
+        .mk-top-bar {
+            grid-column: 1 / -1;
+            background-color: #1e1e1e;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .mk-top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .mk-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #00aaff;
+        }
+        
+        .mk-logo-icon {
+            width: 24px;
+            height: 24px;
+            background-color: #00aaff;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #121212;
+            font-size: 14px;
+        }
+        
+        .mk-title {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .mk-top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .mk-top-icon {
+            width: 20px;
+            height: 20px;
+            background-color: #333;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        /* Sidebar */
+        .mk-sidebar {
+            background-color: #1a1a1a;
+            border-right: 1px solid #333;
+            padding: 20px 0;
+        }
+        
+        .mk-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .mk-sidebar-item:hover {
+            background-color: #2a2a2a;
+        }
+        
+        .mk-sidebar-item.active {
+            background-color: #00aaff;
+            color: #121212;
+        }
+        
+        .mk-sidebar-icon {
+            width: 20px;
+            height: 20px;
+            background-color: #333;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mk-sidebar-item.active .mk-sidebar-icon {
+            background-color: #121212;
+        }
+        
+        /* Main Content */
+        .mk-main-content {
+            padding: 20px;
+            background-color: #121212;
+            overflow-y: auto;
+        }
+        
+        /* Settings Content */
+        .mk-settings-header {
+            margin-bottom: 30px;
+        }
+        
+        .mk-settings-title {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .mk-settings-subtitle {
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        /* Drone Settings */
+        .mk-drone-settings {
+            margin-bottom: 40px;
+        }
+        
+        .mk-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .mk-section-title {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .mk-add-btn {
+            padding: 8px 16px;
+            background-color: #00aaff;
+            border: none;
+            border-radius: 4px;
+            color: #121212;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .mk-add-btn:hover {
+            background-color: #0099dd;
+        }
+        
+        /* Drone List */
+        .mk-drone-list {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .mk-drone-list-header {
+            padding: 15px;
+            background-color: #2a2a2a;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 150px;
+            font-weight: 500;
+        }
+        
+        .mk-drone-item {
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 150px;
+            align-items: center;
+        }
+        
+        .mk-drone-item:last-child {
+            border-bottom: none;
+        }
+        
+        .mk-drone-item:hover {
+            background-color: #252525;
+        }
+        
+        .mk-drone-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .mk-action-btn {
+            padding: 5px 10px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            background-color: #333;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.2s;
+        }
+        
+        .mk-action-btn:hover {
+            background-color: #444;
+        }
+        
+        .mk-action-btn.edit {
+            border-color: #00aaff;
+            color: #00aaff;
+        }
+        
+        .mk-action-btn.delete {
+            border-color: #ff4444;
+            color: #ff4444;
+        }
+        
+        /* Form */
+        .mk-form {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .mk-form-header {
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .mk-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .mk-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .mk-form-label {
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .mk-form-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.mk-range-value {
+    font-size: 13px;
+    color: #00aaff;
+    background-color: rgba(0, 170, 255, 0.12);
+    border: 1px solid rgba(0, 170, 255, 0.45);
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-weight: 600;
+}
+        
+        .mk-form-input {
+            padding: 10px;
+            background-color: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 14px;
+        }
+        
+        .mk-form-input:focus {
+            outline: none;
+            border-color: #00aaff;
+        }
+        
+        .mk-form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .mk-form-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        
+        .mk-form-btn.cancel {
+            background-color: #333;
+            border: 1px solid #555;
+        }
+        
+        .mk-form-btn.cancel:hover {
+            background-color: #444;
+        }
+        
+        .mk-form-btn.save {
+            background-color: #00aaff;
+            color: #121212;
+            font-weight: 500;
+        }
+        
+        .mk-form-btn.save:hover {
+            background-color: #0099dd;
+        }
+        
+        /* Tabs */
+        .mk-tabs {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 20px;
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 4px;
+        }
+        
+        .mk-tab {
+            flex: 1;
+            padding: 12px 20px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+        
+        .mk-tab.active {
+            background-color: #00aaff;
+            color: #121212;
+            font-weight: 500;
+        }
+        
+        .mk-tab-content {
+            display: none;
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .mk-tab-content.active {
+            display: block;
+        }
+        
+        /* Settings Form */
+        .mk-settings-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .mk-form-grid,
+            .mk-settings-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+        
+        <!-- Main Content -->
+        <div class="mk-main-content">
+            <div class="mk-settings-header">
+                <div class="mk-settings-title">Research Settings</div>
+                <div class="mk-settings-subtitle">Configure research parameters and experiment settings</div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="mk-tabs">
+                <div class="mk-tab active" onclick="switchTab(this, 'env-settings')">Environment Settings</div>
+                <div class="mk-tab" onclick="switchTab(this, 'ppo-settings')">PPO Settings</div>
+                <div class="mk-tab" onclick="switchTab(this, 'runtime-settings')">Runtime / Safety Settings</div>
+            </div>
+            
+            <!-- Environment Settings Tab -->
+            <div class="mk-tab-content active" id="env-settings">
+    <form class="mk-settings-form" id="environment-settings-form">
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="map-preset">Map preset</label>
+                        <select class="mk-form-input" id="map-preset">
+                            <option value="urban">Urban</option>
+                            <option value="rural">Rural</option>
+                            <option value="natural">Natural</option>
+                            <option value="industrial">Industrial</option>
+                        </select>
+                    </div>
+
+                    <div class="mk-form-group">
+    <div class="mk-form-label-row">
+        <label class="mk-form-label" for="building-density">Building density</label>
+        <span class="mk-range-value" id="building-density-value">1 / 10</span>
+    </div>
+    <input type="range" min="1" max="10" value="1" class="mk-form-input" id="building-density">
+</div>
+
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="moving-obstacle-count">Moving obstacle count</label>
+                        <input type="number" min="0" max="50" value="0" class="mk-form-input" id="moving-obstacle-count">
+                    </div>
+
+                    <div class="mk-form-group">
+    <div class="mk-form-label-row">
+        <label class="mk-form-label" for="wind-intensity">Wind intensity</label>
+        <span class="mk-range-value" id="wind-intensity-value">0 / 10</span>
+    </div>
+    <input type="range" min="0" max="10" value="0" class="mk-form-input" id="wind-intensity">
+</div>
+
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="goal-change-frequency">Goal change frequency</label>
+                        
+                        <input type="number" min="0" max="100" value="0" class="mk-form-input" id="goal-change-frequency">
+                    </div>
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="max-episode-steps">Max episode steps</label>
+                        <input type="number" min="100" max="10000" value="300" class="mk-form-input" id="max-episode-steps">
+                    </div>
+
+                    <div class="mk-form-actions">
+    <button type="button" class="mk-form-btn cancel" id="cancel-environment-settings">Cancel</button>
+    <button type="submit" class="mk-form-btn save">Save Environment Settings</button>
+</div>
+
+                </form>
+            </div>
+            
+            <!-- PPO Settings Tab -->
+            <div class="mk-tab-content" id="ppo-settings">
+                <form class="mk-settings-form">
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="learning-rate">Learning rate</label>
+                        <input type="number" step="0.00001" min="0.00001" max="0.1" value="0.0003" class="mk-form-input" id="learning-rate">
+                    </div>
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="gamma">Gamma</label>
+                        <input type="number" step="0.01" min="0.8" max="0.9999" value="0.99" class="mk-form-input" id="gamma">
+                    </div>
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="clip-epsilon">Clip epsilon</label>
+                        <input type="number" step="0.01" min="0.1" max="0.3" value="0.2" class="mk-form-input" id="clip-epsilon">
+                    </div>
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="batch-size">Batch size</label>
+                        <input type="number" min="16" max="256" value="64" class="mk-form-input" id="batch-size">
+                    </div>
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="entropy-coefficient">Entropy coefficient</label>
+                        <input type="number" step="0.001" min="0.001" max="0.1" value="0.01" class="mk-form-input" id="entropy-coefficient">
+                    </div>
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="update-epochs">Update epochs</label>
+                        <input type="number" min="1" max="10" value="4" class="mk-form-input" id="update-epochs">
+                    </div>
+                    <div class="mk-form-actions">
+                        <button type="button" class="mk-form-btn cancel">Cancel</button>
+                        <button type="submit" class="mk-form-btn save">Save PPO Settings</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Runtime / Safety Settings Tab -->
+<div class="mk-tab-content" id="runtime-settings">
+    <form class="mk-settings-form" id="runtime-settings-form">
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="safe-distance-threshold">Safe distance threshold</label>
+                        <input type="number" step="0.1" min="0.1" max="10" value="2.0" class="mk-form-input" id="safe-distance-threshold">
+                    </div>
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="collision-penalty-weight">Collision penalty weight</label>
+                        <input type="number" step="0.1" min="1" max="100" value="20" class="mk-form-input" id="collision-penalty-weight">
+                    </div>
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="emergency-stop-threshold">Emergency stop threshold</label>
+                        <input type="number" step="0.1" min="0.1" max="5" value="0.5" class="mk-form-input" id="emergency-stop-threshold">
+                    </div>
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="logging-frequency">Logging frequency</label>
+                        <input type="number" min="1" max="1000" value="100" class="mk-form-input" id="logging-frequency">
+                    </div>
+                    <div class="mk-form-group">
+                        <label class="mk-form-label" for="telemetry-sampling-rate">Telemetry sampling rate</label>
+                        <input type="number" min="1" max="100" value="10" class="mk-form-input" id="telemetry-sampling-rate">
+                    </div>
+                    <div class="mk-form-actions">
+                        <button type="button" class="mk-form-btn cancel" id="cancel-runtime-settings">Cancel</button>
+                        <button type="submit" class="mk-form-btn save">Save Runtime Settings</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+  
+    
+    <script>
+        function switchTab(tab, tabId) {
+            // 移除所有标签的活动状态
+            document.querySelectorAll('.mk-tab').forEach(t => {
+                t.classList.remove('active');
+            });
+            // 隐藏所有内容
+            document.querySelectorAll('.mk-tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // 激活当前标签和内容
+            tab.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+        
+        function toSetting(obj, str) {
+            document.getElementById('menu').querySelectorAll('.mk-sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            obj.classList.add('active');
+            // 这里可以添加页面切换逻辑
+        }
+        
+        function showVersionInfo() {
+            const versionInfo = `
+                <div style="padding: 20px;">
+                    <h3 style="color: #00aaff; margin-bottom: 15px;">DRL Drone Navigation System</h3>
+                    <p><strong>版本:</strong> 1.0.0</p>
+                    <p><strong>日期:</strong> 2026-03-07</p>
+                    <p><strong>描述:</strong> Research-oriented DRL Drone Navigation System</p>
+                    <p><strong>开发团队:</strong> AI Navigation Research Team</p>
+                    <p><strong>版权:</strong> © 2026 Research Institute</p>
+                </div>
+            `;
+            
+            // 创建模态框
+            const modal = document.createElement('div');
+            modal.className = 'mk-modal active';
+            modal.innerHTML = `
+                <div class="mk-modal-content">
+                    <div class="mk-modal-header">
+                        <div class="mk-modal-title">版本信息</div>
+                        <button class="mk-modal-close" onclick="this.parentElement.parentElement.parentElement.remove()">×</button>
+                    </div>
+                    <div class="mk-modal-body">
+                        ${versionInfo}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // 点击模态框外部关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.remove();
+                }
+            });
+        }
+        
+        function login(obj, str) {
+            window.location.href = str;
+        }
+
+        function updateRangeDisplay(inputId, valueId, suffix) {
+    const input = document.getElementById(inputId);
+    const valueBox = document.getElementById(valueId);
+
+    if (!input || !valueBox) return;
+
+    valueBox.innerText = input.value + " " + suffix;
+}
+
+function bindRangeDisplay(inputId, valueId, suffix) {
+    const input = document.getElementById(inputId);
+
+    if (!input) return;
+
+    updateRangeDisplay(inputId, valueId, suffix);
+
+    input.addEventListener("input", function () {
+        updateRangeDisplay(inputId, valueId, suffix);
+    });
+}
+
+        const DEFAULT_ENVIRONMENT_CONFIG = {
+    type: "environment.config",
+    map_preset: "Urban",
+    building_density: 1,
+    moving_obstacle_count: 0,
+    wind_intensity: 0,
+    goal_change_frequency: 0,
+    max_episode_steps: 300,
+    available_map_presets: ["Urban", "Rural", "Natural", "Industrial"],
+    available_goal_modes: ["Static", "Dynamic", "Random"],
+    note: "Current demo uses Urban / AirSim Blocks as the active environment preset. Other presets are reserved for future scenario extensions."
+};
+
+function normalizePresetValue(value) {
+    if (!value) {
+        return "urban";
+    }
+
+    return String(value).toLowerCase();
+}
+
+function getPresetLabel(value) {
+    const map = {
+        urban: "Urban",
+        rural: "Rural",
+        natural: "Natural",
+        industrial: "Industrial"
+    };
+
+    return map[value] || "Urban";
+}
+
+function fillEnvironmentSettingsForm(config) {
+    const mapPreset = document.getElementById("map-preset");
+    const buildingDensity = document.getElementById("building-density");
+    const movingObstacleCount = document.getElementById("moving-obstacle-count");
+    const windIntensity = document.getElementById("wind-intensity");
+    const goalChangeFrequency = document.getElementById("goal-change-frequency");
+    const maxEpisodeSteps = document.getElementById("max-episode-steps");
+
+    if (mapPreset) {
+        const currentPreset = normalizePresetValue(config.map_preset || "Urban");
+
+        const optionExists = Array.from(mapPreset.options).some(function(option) {
+            return option.value === currentPreset;
+        });
+
+        if (optionExists) {
+            mapPreset.value = currentPreset;
+        } else {
+            mapPreset.value = "urban";
+        }
+    }
+
+    if (buildingDensity) {
+        buildingDensity.value = config.building_density ?? 1;
+    }
+
+    if (movingObstacleCount) {
+        movingObstacleCount.value = config.moving_obstacle_count ?? 0;
+    }
+
+    if (windIntensity) {
+        windIntensity.value = config.wind_intensity ?? 0;
+    }
+
+    if (goalChangeFrequency) {
+        goalChangeFrequency.value = config.goal_change_frequency ?? 0;
+    }
+
+    if (maxEpisodeSteps) {
+        maxEpisodeSteps.value = config.max_episode_steps ?? 300;
+        updateRangeDisplay("building-density", "building-density-value", "/ 10");
+updateRangeDisplay("wind-intensity", "wind-intensity-value", "/ 10");
+    }
+}
+
+function collectEnvironmentSettingsForm() {
+    const selectedPreset = document.getElementById("map-preset").value;
+
+    return {
+        type: "environment.config",
+        map_preset: getPresetLabel(selectedPreset),
+        building_density: Number(document.getElementById("building-density").value),
+        moving_obstacle_count: Number(document.getElementById("moving-obstacle-count").value),
+        wind_intensity: Number(document.getElementById("wind-intensity").value),
+        goal_change_frequency: Number(document.getElementById("goal-change-frequency").value),
+        max_episode_steps: Number(document.getElementById("max-episode-steps").value),
+        available_map_presets: ["Urban", "Rural", "Natural", "Industrial"],
+        available_goal_modes: ["Static", "Dynamic", "Random"],
+        note: "Environment configuration saved from Settings page."
+    };
+}
+
+async function loadEnvironmentSettings() {
+    try {
+        const res = await fetch("/api/environment/config");
+
+        if (!res.ok) {
+            throw new Error("Environment config API unavailable");
+        }
+
+        const data = await res.json();
+
+        fillEnvironmentSettingsForm(data);
+
+        console.log("Environment settings loaded:", data);
+
+    } catch (error) {
+        console.warn("Use default environment settings:", error);
+
+        fillEnvironmentSettingsForm(DEFAULT_ENVIRONMENT_CONFIG);
+    }
+}
+
+async function saveEnvironmentSettings(config) {
+    try {
+        const res = await fetch("/api/environment/config", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(config)
+        });
+
+        if (!res.ok) {
+            throw new Error("Failed to save environment config");
+        }
+
+        const data = await res.json();
+
+        alert(
+            "Environment settings saved.\n\n" +
+            "Map preset: " + config.map_preset + "\n" +
+            "Building density: " + config.building_density + "\n" +
+            "Moving obstacle count: " + config.moving_obstacle_count + "\n" +
+            "Wind intensity: " + config.wind_intensity + "\n" +
+            "Goal change frequency: " + config.goal_change_frequency + "\n" +
+            "Max episode steps: " + config.max_episode_steps
+        );
+
+        console.log("Environment settings saved:", data);
+
+    } catch (error) {
+        console.error("Environment settings save failed:", error);
+
+        alert(
+            "Environment settings could not be saved to backend.\n" +
+            "Please check /api/environment/config."
+        );
+    }
+}
+
+const DEFAULT_RUNTIME_SETTINGS = {
+    type: "settings.config",
+    runtime_safety_settings: {
+        safe_distance_threshold: 2.0,
+        collision_penalty_weight: 20,
+        emergency_stop_threshold: 0.5,
+        logging_frequency: 100,
+        telemetry_sampling_rate: 10
+    }
+};
+
+function fillRuntimeSettingsForm(settings) {
+    const runtime = settings.runtime_safety_settings || {};
+
+    const safeDistance = document.getElementById("safe-distance-threshold");
+    const collisionPenalty = document.getElementById("collision-penalty-weight");
+    const emergencyStop = document.getElementById("emergency-stop-threshold");
+    const loggingFrequency = document.getElementById("logging-frequency");
+    const telemetryRate = document.getElementById("telemetry-sampling-rate");
+
+    if (safeDistance) {
+        safeDistance.value = runtime.safe_distance_threshold ?? 2.0;
+    }
+
+    if (collisionPenalty) {
+        collisionPenalty.value = runtime.collision_penalty_weight ?? 20;
+    }
+
+    if (emergencyStop) {
+        emergencyStop.value = runtime.emergency_stop_threshold ?? 0.5;
+    }
+
+    if (loggingFrequency) {
+        loggingFrequency.value = runtime.logging_frequency ?? 100;
+    }
+
+    if (telemetryRate) {
+        telemetryRate.value = runtime.telemetry_sampling_rate ?? 10;
+    }
+}
+
+function collectRuntimeSettingsForm() {
+    return {
+        type: "settings.config",
+        runtime_safety_settings: {
+            safe_distance_threshold: Number(document.getElementById("safe-distance-threshold").value),
+            collision_penalty_weight: Number(document.getElementById("collision-penalty-weight").value),
+            emergency_stop_threshold: Number(document.getElementById("emergency-stop-threshold").value),
+            logging_frequency: Number(document.getElementById("logging-frequency").value),
+            telemetry_sampling_rate: Number(document.getElementById("telemetry-sampling-rate").value)
+        }
+    };
+}
+
+async function loadRuntimeSettings() {
+    try {
+        const res = await fetch("/api/settings");
+
+        if (!res.ok) {
+            throw new Error("Settings API unavailable");
+        }
+
+        const data = await res.json();
+
+        fillRuntimeSettingsForm(data);
+
+        console.log("Runtime settings loaded:", data);
+
+    } catch (error) {
+        console.warn("Use default runtime settings:", error);
+
+        fillRuntimeSettingsForm(DEFAULT_RUNTIME_SETTINGS);
+    }
+}
+
+async function saveRuntimeSettings(settings) {
+    try {
+        const res = await fetch("/api/settings", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(settings)
+        });
+
+        if (!res.ok) {
+            throw new Error("Failed to save runtime settings");
+        }
+
+        const data = await res.json();
+
+        alert(
+            "Runtime safety settings saved.\n\n" +
+            "Safe distance threshold: " + settings.runtime_safety_settings.safe_distance_threshold + "\n" +
+            "Collision penalty weight: " + settings.runtime_safety_settings.collision_penalty_weight + "\n" +
+            "Emergency stop threshold: " + settings.runtime_safety_settings.emergency_stop_threshold + "\n" +
+            "Logging frequency: " + settings.runtime_safety_settings.logging_frequency + "\n" +
+            "Telemetry sampling rate: " + settings.runtime_safety_settings.telemetry_sampling_rate
+        );
+
+        console.log("Runtime settings saved:", data);
+
+    } catch (error) {
+        console.error("Runtime settings save failed:", error);
+
+        alert(
+            "Runtime settings could not be saved to backend.\n" +
+            "Please check /api/settings."
+        );
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    loadEnvironmentSettings();
+    loadRuntimeSettings();
+
+    bindRangeDisplay("building-density", "building-density-value", "/ 10");
+    bindRangeDisplay("wind-intensity", "wind-intensity-value", "/ 10");
+
+    const environmentForm = document.getElementById("environment-settings-form");
+    const cancelBtn = document.getElementById("cancel-environment-settings");
+
+    if (environmentForm) {
+        environmentForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const config = collectEnvironmentSettingsForm();
+
+            saveEnvironmentSettings(config);
+        });
+    }
+
+    if (cancelBtn) {
+        cancelBtn.addEventListener("click", function () {
+            loadEnvironmentSettings();
+        });
+    }
+
+    const runtimeForm = document.getElementById("runtime-settings-form");
+    const runtimeCancelBtn = document.getElementById("cancel-runtime-settings");
+
+    if (runtimeForm) {
+        runtimeForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const settings = collectRuntimeSettingsForm();
+
+            saveRuntimeSettings(settings);
+        });
+    }
+
+    if (runtimeCancelBtn) {
+        runtimeCancelBtn.addEventListener("click", function () {
+            loadRuntimeSettings();
+        });
+    }
+});
+        
+        // 添加模态框样式
+        const style = document.createElement('style');
+        style.textContent = `
+            .mk-modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.8);
+                z-index: 1000;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .mk-modal.active {
+                display: flex;
+            }
+            
+            .mk-modal-content {
+                background-color: #1e1e1e;
+                border-radius: 8px;
+                padding: 20px;
+                width: 80%;
+                max-width: 400px;
+                position: relative;
+            }
+            
+            .mk-modal-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+            
+            .mk-modal-title {
+                font-size: 18px;
+                font-weight: 500;
+            }
+            
+            .mk-modal-close {
+                width: 30px;
+                height: 30px;
+                background-color: #333;
+                border: none;
+                border-radius: 4px;
+                color: #ffffff;
+                cursor: pointer;
+                font-size: 18px;
+            }
+            
+            .mk-modal-body {
+                color: #ccc;
+                line-height: 1.6;
+            }
+            
+            .mk-modal-body p {
+                margin-bottom: 10px;
+            }
+            
+            .mk-modal-body strong {
+                color: #00aaff;
+            }
+        `;
+        document.head.appendChild(style);
+    
+          
+        
+    </script>
+</body>
+</html>

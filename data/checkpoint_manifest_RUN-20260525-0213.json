@@ -1,0 +1,55 @@
+{
+  "type": "checkpoint.manifest",
+  "run_id": "RUN-20260525-0213",
+  "model_version": "ppo_v1",
+  "checkpoints": [
+    {
+      "episode": 40,
+      "checkpoint_path": "models/RUN-20260525-0213_ppo_v1_ep40.pt",
+      "reward_mean": 430.77,
+      "success_rate": 0.9
+    },
+    {
+      "episode": 80,
+      "checkpoint_path": "models/RUN-20260525-0213_ppo_v1_ep80.pt",
+      "reward_mean": 357.15,
+      "success_rate": 0.775
+    },
+    {
+      "episode": 120,
+      "checkpoint_path": "models/RUN-20260525-0213_ppo_v1_ep120.pt",
+      "reward_mean": 404.54,
+      "success_rate": 0.925
+    },
+    {
+      "episode": 160,
+      "checkpoint_path": "models/RUN-20260525-0213_ppo_v1_ep160.pt",
+      "reward_mean": 395.06,
+      "success_rate": 0.875
+    },
+    {
+      "episode": 200,
+      "checkpoint_path": "models/RUN-20260525-0213_ppo_v1_ep200.pt",
+      "reward_mean": 416.88,
+      "success_rate": 0.875
+    },
+    {
+      "episode": 240,
+      "checkpoint_path": "models/RUN-20260525-0213_ppo_v1_ep240.pt",
+      "reward_mean": 461.85,
+      "success_rate": 0.95
+    },
+    {
+      "episode": 280,
+      "checkpoint_path": "models/RUN-20260525-0213_ppo_v1_ep280.pt",
+      "reward_mean": 359.58,
+      "success_rate": 0.75
+    },
+    {
+      "episode": 320,
+      "checkpoint_path": "models/RUN-20260525-0213_ppo_v1_ep320.pt",
+      "reward_mean": 411.46,
+      "success_rate": 0.875
+    }
+  ]
+}

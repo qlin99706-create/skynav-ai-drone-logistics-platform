@@ -1,0 +1,19 @@
+{
+  "type": "model.info",
+  "model_version": "ppo_v1",
+  "algorithm": "PPO",
+  "model_path": "models/ppo_v1.pt",
+
+  "observation_dim": 20,
+  "action_dim": 4,
+  "action_mode": "attitude_thrust",
+
+  "framework": "PyTorch",
+  "training_run_id": "RUN-20260307-001",
+
+  "inference": {
+    "deterministic": true,
+    "device": "cpu",
+    "input_dtype": "float32"
+  }
+}

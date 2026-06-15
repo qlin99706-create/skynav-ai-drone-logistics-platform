@@ -1,0 +1,16 @@
+{
+  "type": "raw_action",
+  "run_id": "RUN-T1-001",
+  "scenario_id": "SCN-URB-TR-001",
+  "episode_id": "EP-T1-001",
+  "timestep": 11,
+  "timestamp": "2026-06-11T14:49:48.510470",
+  "model_version": "ppo_v1",
+  "algorithm": "PPO",
+  "action_mode": "attitude_thrust",
+  "thrust": 0.0,
+  "roll_command": 0.5,
+  "pitch_command": 0.5,
+  "yaw_command": -1.0,
+  "inference_ms": 0.0
+}

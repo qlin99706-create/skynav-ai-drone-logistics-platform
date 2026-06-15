@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Runtime Safety & Alert Monitor - DRL Drone Navigation System</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=5">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            overflow-y: auto;
+        }
+
+        .mk-main-content {
+            padding: 14px 16px;
+            background-color: #121212;
+            overflow-y: auto;
+            overflow-x: hidden;
+            min-width: 0;
+            min-height: 100vh;
+        }
+
+        .mk-page-header {
+            margin-bottom: 16px;
+        }
+
+        .mk-page-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .mk-page-subtitle {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .mk-search-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .mk-search-input {
+            flex: 1;
+            min-width: 220px;
+            max-width: 380px;
+            padding: 10px 12px;
+            background-color: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .mk-search-input:focus {
+            outline: none;
+            border-color: #00aaff;
+        }
+
+        .mk-search-btn {
+            padding: 9px 18px;
+            background-color: #00aaff;
+            border: none;
+            border-radius: 6px;
+            color: #121212;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .mk-search-btn:hover {
+            background-color: #0099dd;
+        }
+
+        .mk-data-table {
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            border: 1px solid #2e2e2e;
+        }
+
+        .mk-table-header,
+        .mk-table-row {
+            display: grid;
+            grid-template-columns:
+                34px
+                1.1fr
+                0.65fr
+                1.05fr
+                0.7fr
+                1.15fr
+                0.75fr
+                0.95fr;
+            gap: 8px;
+            min-width: 0;
+            width: 100%;
+            align-items: center;
+        }
+
+        .mk-table-header {
+            background-color: #2a2a2a;
+            padding: 10px 12px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .mk-table-row {
+            padding: 10px 12px;
+            border-bottom: 1px solid #333;
+            font-size: 12px;
+        }
+
+        .mk-table-row:last-child {
+            border-bottom: none;
+        }
+
+        .mk-table-row:hover {
+            background-color: #252525;
+        }
+
+        .mk-table-header > div,
+        .mk-table-row > div {
+            min-width: 0;
+            word-break: break-word;
+        }
+
+        .mk-table-checkbox {
+            width: 18px;
+            height: 18px;
+            background-color: #2a2a2a;
+            border: 1px solid #555;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mk-table-checkbox.checked {
+            background-color: #00aaff;
+            border-color: #00aaff;
+            color: #121212;
+        }
+
+        .mk-severity-critical {
+            color: #ff4444;
+            font-weight: 600;
+        }
+
+        .mk-severity-high {
+            color: #ff8800;
+            font-weight: 600;
+        }
+
+        .mk-severity-medium {
+            color: #ffb300;
+            font-weight: 600;
+        }
+
+        .mk-severity-low {
+            color: #00ff00;
+            font-weight: 600;
+        }
+
+        .mk-status-active {
+            color: #ff4444;
+            font-weight: 500;
+        }
+
+        .mk-status-resolved {
+            color: #00ff00;
+            font-weight: 500;
+        }
+
+        .mk-status-ignored {
+            color: #888;
+            font-weight: 500;
+        }
+
+        .mk-table-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .mk-table-action-btn {
+            padding: 4px 8px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background-color: #333;
+            cursor: pointer;
+            font-size: 11px;
+            transition: background-color 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        .mk-table-action-btn:hover {
+            background-color: #444;
+        }
+
+        .mk-table-action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .mk-table-action-btn.view {
+            border-color: #00aaff;
+            color: #00aaff;
+        }
+
+        .mk-table-action-btn.resolve {
+            border-color: #00ff00;
+            color: #00ff00;
+        }
+
+        .mk-table-action-btn.ignore {
+            border-color: #888;
+            color: #888;
+        }
+
+        .mk-pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .mk-pagination-info {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .mk-pagination-controls {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .mk-pagination-btn {
+            padding: 6px 10px;
+            background-color: #333;
+            border: 1px solid #555;
+            border-radius: 6px;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.2s;
+        }
+
+        .mk-pagination-btn:hover {
+            background-color: #444;
+        }
+
+        .mk-pagination-btn.active {
+            background-color: #00aaff;
+            border-color: #00aaff;
+            color: #121212;
+            font-weight: 600;
+        }
+
+        .mk-pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .mk-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mk-modal.active {
+            display: flex;
+        }
+
+        .mk-modal-content {
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            width: 80%;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .mk-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .mk-modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .mk-modal-close {
+            width: 30px;
+            height: 30px;
+            background-color: #333;
+            border: none;
+            border-radius: 4px;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .mk-modal-body {
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        .mk-modal-body p {
+            margin-bottom: 10px;
+        }
+
+        .mk-modal-body strong {
+            color: #00aaff;
+        }
+
+        @media (max-width: 768px) {
+            .mk-main-content {
+                padding: 10px;
+            }
+
+            .mk-page-title {
+                font-size: 18px;
+            }
+
+            .mk-search-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mk-main-content">
+        <div class="mk-page-header">
+            <div class="mk-page-title">Runtime Safety & Alert Monitor</div>
+            <div class="mk-page-subtitle">Real-time monitoring of navigation safety and risk alerts</div>
+        </div>
+
+        <div class="mk-search-container">
+            <input type="text" class="mk-search-input" id="search-input" placeholder="Search by episode ID, alert type or severity...">
+            <button class="mk-search-btn" onclick="searchAlerts()">Search</button>
+        </div>
+
+        <div class="mk-data-table" id="runtime-alert-table">
+
+            <div class="mk-table-header">
+                <div><input type="checkbox" id="select-all" onclick="toggleSelectAll()"></div>
+                <div>Episode ID</div>
+                <div>Time Step</div>
+                <div>Alert Type</div>
+                <div>Severity</div>
+                <div>Trigger Condition</div>
+                <div>Status</div>
+                <div>Actions</div>
+            </div>
+        </div>
+
+        
+        <div class="mk-pagination">
+            <div class="mk-pagination-info">
+                Showing 1-10 of 45 alerts
+            </div>
+            <div class="mk-pagination-controls">
+                <button class="mk-pagination-btn" disabled>Previous</button>
+                <button class="mk-pagination-btn active">1</button>
+                <button class="mk-pagination-btn">2</button>
+                <button class="mk-pagination-btn">3</button>
+                <button class="mk-pagination-btn">4</button>
+                <button class="mk-pagination-btn">5</button>
+                <button class="mk-pagination-btn">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mk-modal" id="detail-modal">
+        <div class="mk-modal-content">
+            <div class="mk-modal-header">
+                <div class="mk-modal-title">Alert Details - <span id="modal-episode-id"></span></div>
+                <button class="mk-modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="mk-modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        let alertData = [];
+        
+
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('select-all');
+            const checkboxes = document.querySelectorAll('.mk-table-checkbox');
+
+            checkboxes.forEach(checkbox => {
+                if (selectAll.checked) {
+                    checkbox.classList.add('checked');
+                } else {
+                    checkbox.classList.remove('checked');
+                }
+            });
+        }
+
+        function searchAlerts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const rows = document.querySelectorAll('.mk-table-row');
+
+            rows.forEach(row => {
+                const id = parseInt(row.getAttribute('data-id'));
+                const alert = alertData.find(a => a.id === id);
+
+                if (alert) {
+                    const match = alert.episodeId.toLowerCase().includes(searchTerm) ||
+                                alert.alertType.toLowerCase().includes(searchTerm) ||
+                                alert.severity.toLowerCase().includes(searchTerm) ||
+                                alert.status.toLowerCase().includes(searchTerm);
+
+                    row.style.display = match ? 'grid' : 'none';
+                }
+            });
+
+            if (searchTerm === '') {
+                rows.forEach(row => row.style.display = 'grid');
+            }
+        }
+
+       async function viewDetails(id) {
+    const alert = alertData.find(a => a.id === id);
+
+    if (!alert) return;
+
+    let rawAction = {};
+    let filteredAction = {};
+    let actionBounds = {};
+
+    try {
+        const [rawRes, filteredRes, boundsRes] = await Promise.all([
+            fetch("/api/action/raw"),
+            fetch("/api/action/filtered"),
+            fetch("/api/action/bounds")
+        ]);
+
+        rawAction = rawRes.ok ? await rawRes.json() : {};
+        filteredAction = filteredRes.ok ? await filteredRes.json() : {};
+        actionBounds = boundsRes.ok ? await boundsRes.json() : {};
+
+    } catch (error) {
+        console.warn("Failed to load action details:", error);
+    }
+
+    document.getElementById("modal-episode-id").textContent = alert.episodeId;
+
+    const modalBody = document.getElementById("modal-body");
+
+    modalBody.innerHTML = `
+        <p><strong>Episode ID:</strong> ${alert.episodeId}</p>
+        <p><strong>Time Step:</strong> ${alert.timeStep}</p>
+        <p><strong>Alert Type:</strong> ${alert.alertType}</p>
+        <p><strong>Severity:</strong> ${getSeverityText(alert.severity)}</p>
+        <p><strong>Trigger Condition:</strong> ${alert.trigger}</p>
+        <p><strong>Status:</strong> ${getStatusText(alert.status)}</p>
+        <p><strong>Action Taken:</strong> ${alert.actionTaken}</p>
+
+        <hr style="border: 1px solid #333; margin: 14px 0;">
+
+        <p><strong>Raw PPO Action:</strong></p>
+        <p>Thrust: ${rawAction.thrust ?? "--"}</p>
+        <p>Roll Command: ${rawAction.roll_command ?? "--"}</p>
+        <p>Pitch Command: ${rawAction.pitch_command ?? "--"}</p>
+        <p>Yaw Command: ${rawAction.yaw_command ?? "--"}</p>
+
+        <p><strong>Filtered Action:</strong></p>
+        <p>Intervention: ${filteredAction.intervention ?? "--"}</p>
+        <p>Intervention Type: ${filteredAction.intervention_type ?? "--"}</p>
+        <p>Trigger Reason: ${filteredAction.trigger_reason ?? "--"}</p>
+
+        <p><strong>Action Bounds:</strong></p>
+        <p>Thrust: ${formatBound(actionBounds, "thrust")}</p>
+        <p>Roll: ${formatBound(actionBounds, "roll_command")}</p>
+        <p>Pitch: ${formatBound(actionBounds, "pitch_command")}</p>
+        <p>Yaw: ${formatBound(actionBounds, "yaw_command")}</p>
+    `;
+
+    document.getElementById("detail-modal").classList.add("active");
+}
+
+function formatBound(boundsData, key) {
+    const bound = boundsData?.bounds?.[key];
+
+    if (!bound) {
+        return "--";
+    }
+
+    return bound.min + " to " + bound.max + " " + (bound.unit || "");
+}
+
+
+        function getSeverityText(severity) {
+            const severityMap = {
+                'critical': '<span class="mk-severity-critical">Critical</span>',
+                'high': '<span class="mk-severity-high">High</span>',
+                'medium': '<span class="mk-severity-medium">Medium</span>',
+                'low': '<span class="mk-severity-low">Low</span>'
+            };
+            return severityMap[severity] || severity;
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'active': '<span class="mk-status-active">Active</span>',
+                'resolved': '<span class="mk-status-resolved">Resolved</span>',
+                'reviewed': '<span class="mk-status-ignored">Reviewed</span>'
+            };
+            return statusMap[status] || status;
+        }
+
+        function replayAlert(id) {
+    const alertItem = alertData.find(a => a.id === id);
+
+    if (alertItem) {
+        window.alert(`Replaying alert: ${alertItem.episodeId} - ${alertItem.alertType}`);
+    }
+}
+
+        function markReviewed(id) {
+    const alertItem = alertData.find(a => a.id === id);
+
+    if (alertItem) {
+        alertItem.status = "reviewed";
+        window.alert(`Alert marked as reviewed: ${alertItem.episodeId} - ${alertItem.alertType}`);
+        renderAlertTable(alertData);
+    }
+}
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.remove('active');
+        }
+
+        document.querySelectorAll('.mk-pagination-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (!this.disabled) {
+                    document.querySelectorAll('.mk-pagination-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    alert(`Switch to page ${this.textContent}`);
+                }
+            });
+        });
+
+        document.querySelectorAll('.mk-table-row').forEach(row => {
+            row.addEventListener('click', function(e) {
+                if (!e.target.closest('.mk-table-action-btn') && !e.target.closest('.mk-table-checkbox')) {
+                    const id = this.getAttribute('data-id');
+                    viewDetails(parseInt(id));
+                }
+            });
+        });
+
+        document.querySelectorAll('.mk-table-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.classList.toggle('checked');
+            });
+        });
+
+        document.getElementById('detail-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        function normalizeAlert(alert, index) {
+    return {
+        id: index + 1,
+        alertId: alert.alert_id || "ALT-" + String(index + 1).padStart(3, "0"),
+        episodeId: alert.episode_id || "--",
+        timeStep: alert.timestep ?? "--",
+        alertType: alert.alert_type || "--",
+        severity: String(alert.severity || "Low").toLowerCase(),
+        trigger: alert.trigger_condition || "--",
+        status: String(alert.status || "Active").toLowerCase(),
+        actionTaken: alert.action_taken || "--",
+        inspectAvailable: alert.inspect_available ?? true,
+        replayAvailable: alert.replay_available ?? false
+    };
+}
+
+async function loadRuntimeAlerts() {
+    try {
+        const res = await fetch("/api/runtime/alerts");
+
+        if (!res.ok) {
+            throw new Error("runtime alerts API unavailable");
+        }
+
+        const data = await res.json();
+        const alerts = Array.isArray(data.alerts) ? data.alerts : [];
+
+        alertData = alerts.map(normalizeAlert);
+
+        renderAlertTable(alertData);
+
+        console.log("Runtime alerts loaded:", alertData);
+
+    } catch (error) {
+        console.warn("Failed to load runtime alerts:", error);
+    }
+}
+
+function renderAlertTable(alerts) {
+    const table = document.getElementById("runtime-alert-table");
+
+    if (!table) return;
+
+    const header = table.querySelector(".mk-table-header");
+
+    table.innerHTML = "";
+    table.appendChild(header);
+
+    if (alerts.length === 0) {
+        const emptyRow = document.createElement("div");
+        emptyRow.className = "mk-table-row";
+        emptyRow.style.gridTemplateColumns = "1fr";
+        emptyRow.innerHTML = `
+            <div style="color:#aaa; padding: 10px;">
+                No active runtime alerts. Start the simulation or trigger a risk condition to generate alerts.
+            </div>
+        `;
+        table.appendChild(emptyRow);
+
+        const paginationInfo = document.querySelector(".mk-pagination-info");
+        if (paginationInfo) {
+            paginationInfo.innerText = "Showing 0 of 0 alerts";
+        }
+
+        return;
+    }
+
+    alerts.forEach(function(alertItem) {
+        const row = document.createElement("div");
+        row.className = "mk-table-row";
+        row.setAttribute("data-id", alertItem.id);
+
+        row.innerHTML = `
+            <div><div class="mk-table-checkbox"></div></div>
+            <div>${alertItem.episodeId}</div>
+            <div>${alertItem.timeStep}</div>
+            <div>${alertItem.alertType}</div>
+            <div>${getSeverityText(alertItem.severity)}</div>
+            <div>${alertItem.trigger}</div>
+            <div>${getStatusText(alertItem.status)}</div>
+            <div class="mk-table-actions">
+                <button class="mk-table-action-btn view" onclick="viewDetails(${alertItem.id})">Inspect</button>
+                <button class="mk-table-action-btn resolve" onclick="replayAlert(${alertItem.id})">Replay</button>
+            </div>
+        `;
+
+        row.addEventListener("click", function(e) {
+            if (!e.target.closest(".mk-table-action-btn") && !e.target.closest(".mk-table-checkbox")) {
+                viewDetails(alertItem.id);
+            }
+        });
+
+        table.appendChild(row);
+    });
+
+    const paginationInfo = document.querySelector(".mk-pagination-info");
+
+    if (paginationInfo) {
+        paginationInfo.innerText = "Showing 1-" + alerts.length + " of " + alerts.length + " alerts";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    loadRuntimeAlerts();
+    setInterval(loadRuntimeAlerts, 1000);
+});
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "type": "action.bounds",
+  "action_mode": "attitude_thrust",
+
+  "bounds": {
+    "thrust": {
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "normalized"
+    },
+    "roll_command": {
+      "min": -0.5,
+      "max": 0.5,
+      "unit": "rad"
+    },
+    "pitch_command": {
+      "min": -0.5,
+      "max": 0.5,
+      "unit": "rad"
+    },
+    "yaw_command": {
+      "min": -1.0,
+      "max": 1.0,
+      "unit": "rad/s"
+    }
+  }
+}

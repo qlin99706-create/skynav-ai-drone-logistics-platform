@@ -1,0 +1,95 @@
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment folders
+venv/
+.venv/
+env/
+ENV/
+Lib/
+Scripts/
+Include/
+share/
+pyvenv.cfg
+
+# VS Code / IDE / system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Windows shortcut files
+*.lnk
+
+# Duplicate / copy files
+**/*copy*.py
+**/*copy*.html
+**/*copy*.json
+**/*copy*.txt
+**/*copy*.md
+
+**/*Copy*.py
+**/*Copy*.html
+**/*Copy*.json
+**/*Copy*.txt
+**/*Copy*.md
+
+**/*副本*.py
+**/*副本*.html
+**/*副本*.json
+**/*副本*.txt
+**/*副本*.md
+
+# Specific duplicate files
+adapters/cho_adapter - 副本.py
+adapters/cho_adapter copy.py
+adapters/woo_adapter copy.py
+
+backend/app copy.py
+backend/app copy 2.py
+backend/app copy 3.py
+backend/app copy 4.py
+
+website/company_portal copy.html
+website/company_portal copy 2.html
+website/Dashboard copy.html
+website/Dashboard copy 2.html
+website/Dashboard copy 3.html
+website/Dashboard copy 4.html
+website/Dashboard copy 5.html
+website/Dashboard copy 6.html
+website/Dashboard copy 7.html
+website/Dashboard copy 8.html
+website/Drone copy.html
+website/evaluation copy.html
+website/evaluation copy 2.html
+website/evaluation copy 3.html
+website/index copy.html
+website/login copy.html
+website/login copy 2.html
+website/register copy.html
+website/setting copy.html
+website/Training copy.html
+website/Training copy 2.html
+
+# Sensitive local user data
+data/users.json
+
+# Large model files
+models/*.pt
+models/*.pth
+models/*.onnx
+models/*.ckpt
+models/*.bin
+
+# Logs / temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp

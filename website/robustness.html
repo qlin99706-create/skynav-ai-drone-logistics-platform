@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robustness Testing - DRL Drone Navigation System</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=5">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            height: 100vh;
+        }
+        
+        .mk-container {
+            display: grid;
+            grid-template-rows: 60px 1fr;
+            grid-template-columns: 180px 1fr;
+            height: 100vh;
+        }
+        
+        /* Top Bar */
+        .mk-top-bar {
+            grid-column: 1 / -1;
+            background-color: #1e1e1e;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .mk-top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .mk-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #00aaff;
+        }
+        
+        .mk-logo-icon {
+            width: 24px;
+            height: 24px;
+            background-color: #00aaff;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #121212;
+            font-size: 14px;
+        }
+        
+        .mk-title {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .mk-top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .mk-top-icon {
+            width: 20px;
+            height: 20px;
+            background-color: #333;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        /* Sidebar */
+        .mk-sidebar {
+            background-color: #1a1a1a;
+            border-right: 1px solid #333;
+            padding: 20px 0;
+        }
+        
+        .mk-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .mk-sidebar-item:hover {
+            background-color: #2a2a2a;
+        }
+        
+        .mk-sidebar-item.active {
+            background-color: #00aaff;
+            color: #121212;
+        }
+        
+        .mk-sidebar-icon {
+            width: 20px;
+            height: 20px;
+            background-color: #333;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mk-sidebar-item.active .mk-sidebar-icon {
+            background-color: #121212;
+        }
+        
+        /* Main Content */
+        .mk-main-content {
+            padding: 20px;
+            background-color: #121212;
+            overflow-y: auto;
+        }
+        
+        /* Page Header */
+        .mk-page-header {
+            margin-bottom: 30px;
+        }
+        
+        .mk-page-title {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .mk-page-subtitle {
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        /* Test Controls */
+        .mk-test-controls {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .mk-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .mk-section-title {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .mk-controls-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .mk-control-group {
+            background-color: #2a2a2a;
+            border-radius: 4px;
+            padding: 15px;
+        }
+        
+        .mk-control-label {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #aaa;
+        }
+        
+        .mk-slider-container {
+            margin-bottom: 15px;
+        }
+        
+        .mk-slider {
+            width: 100%;
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .mk-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #00aaff;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .mk-slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: #00aaff;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .mk-slider-value {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        
+        .mk-select {
+            width: 100%;
+            padding: 8px;
+            background-color: #333;
+            border: 1px solid #444;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 14px;
+        }
+        
+        .mk-radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .mk-radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .mk-radio-item input[type="radio"] {
+            accent-color: #00aaff;
+        }
+        
+        .mk-run-test-btn {
+            background-color: #00aaff;
+            color: #121212;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .mk-run-test-btn:hover {
+            background-color: #0099dd;
+        }
+        
+        /* Stress Test Matrix */
+        .mk-stress-matrix {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .mk-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .mk-table th,
+        .mk-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        
+        .mk-table th {
+            background-color: #2a2a2a;
+            font-weight: 500;
+        }
+        
+        .mk-table tr:hover {
+            background-color: #252525;
+        }
+        
+        .mk-table td.high {
+            color: #00ff00;
+        }
+        
+        .mk-table td.medium {
+            color: #ffff00;
+        }
+        
+        .mk-table td.low {
+            color: #ff0000;
+        }
+        
+        /* Test Results */
+        .mk-test-results {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .mk-results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .mk-result-card {
+            background-color: #2a2a2a;
+            border-radius: 4px;
+            padding: 15px;
+        }
+        
+        .mk-result-header {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #aaa;
+        }
+        
+        .mk-result-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .mk-result-value.high {
+            color: #00ff00;
+        }
+        
+        .mk-result-value.medium {
+            color: #ffff00;
+        }
+        
+        .mk-result-value.low {
+            color: #ff0000;
+        }
+        
+        .mk-result-desc {
+            font-size: 12px;
+            color: #aaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .mk-controls-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mk-results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mk-results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+        
+        <!-- Main Content -->
+        <div class="mk-main-content">
+            <div class="mk-page-header">
+                <div class="mk-page-title">Robustness Testing</div>
+                <div class="mk-page-subtitle">Test system performance under challenging conditions</div>
+            </div>
+            
+            <!-- Test Controls -->
+            <div class="mk-test-controls">
+                <div class="mk-section-header">
+                    <div class="mk-section-title">Test Configuration</div>
+                </div>
+                <div class="mk-controls-grid">
+
+                    <div class="mk-control-group">
+                        <div class="mk-control-label">Wind Level</div>
+                        <div class="mk-slider-container">
+                            <input type="range" min="1" max="5" value="3" class="mk-slider" id="wind-slider">
+                            <div class="mk-slider-value">
+                                <span>Low</span>
+                                <span>Medium</span>
+                                <span>High</span>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="mk-control-group">
+                        <div class="mk-control-label">Obstacle Density</div>
+                        <select class="mk-select" id="obstacle-density">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="very-high">Very High</option>
+                        </select>
+                    </div>
+                    <div class="mk-control-group">
+                        <div class="mk-control-label">Goal Update Mode</div>
+                        <div class="mk-radio-group">
+                            <div class="mk-radio-item">
+                                <input type="radio" id="goal-static" name="goal-mode" value="static" checked>
+                                <label for="goal-static">Static Goal</label>
+                            </div>
+                            <div class="mk-radio-item">
+                                <input type="radio" id="goal-dynamic" name="goal-mode" value="dynamic">
+                                <label for="goal-dynamic">Dynamic Goal</label>
+                            </div>
+                            <div class="mk-radio-item">
+                                <input type="radio" id="goal-random" name="goal-mode" value="random">
+                                <label for="goal-random">Random Goal</label>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="mk-control-group">
+    <div class="mk-control-label">Map Variant</div>
+    <select class="mk-select" id="map-variant">
+        <option value="T1">Familiar Map</option>
+        <option value="T2" selected>Unfamiliar Map</option>
+        <option value="T3">Custom Map</option>
+    </select>
+</div>
+
+
+                </div>
+                <button class="mk-run-test-btn" onclick="runRobustnessTest()">Run Robustness Test</button>
+            </div>
+            
+            <!-- Stress Test Matrix -->
+            <div class="mk-stress-matrix">
+                <div class="mk-section-header">
+                    <div class="mk-section-title">Stress Test Matrix</div>
+                </div>
+                <table class="mk-table">
+                    <thead>
+                        <tr>
+                            <th>Test Condition</th>
+                            <th>PPO Success Rate</th>
+                            <th>Collision Rate</th>
+                            <th>Time to Goal</th>
+                            <th>Degradation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Normal Conditions</td>
+                            <td class="high">92%</td>
+                            <td class="low">5%</td>
+                            <td>14 sec</td>
+                            <td class="high">0%</td>
+                        </tr>
+                        <tr>
+                            <td>Increased Wind Disturbances</td>
+                            <td class="medium">78%</td>
+                            <td class="medium">18%</td>
+                            <td>18 sec</td>
+                            <td class="medium">15%</td>
+                        </tr>
+                        <tr>
+                            <td>Increase in Obstacle Density</td>
+                            <td class="medium">82%</td>
+                            <td class="medium">15%</td>
+                            <td>16 sec</td>
+                            <td class="medium">11%</td>
+                        </tr>
+                        <tr>
+                            <td>Multiple Moving Obstacles</td>
+                            <td class="medium">75%</td>
+                            <td class="medium">22%</td>
+                            <td>20 sec</td>
+                            <td class="medium">18%</td>
+                        </tr>
+                        <tr>
+                            <td>Dynamic In-flight Goal Alterations</td>
+                            <td class="medium">80%</td>
+                            <td class="medium">12%</td>
+                            <td>17 sec</td>
+                            <td class="medium">13%</td>
+                        </tr>
+                        <tr>
+                            <td>Unfamiliar Map Layouts</td>
+                            <td class="medium">70%</td>
+                            <td class="low">25%</td>
+                            <td>22 sec</td>
+                            <td class="low">24%</td>
+                        </tr>
+                        <tr>
+                            <td>All Conditions Combined</td>
+                            <td class="low">55%</td>
+                            <td class="low">40%</td>
+                            <td>28 sec</td>
+                            <td class="low">40%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Test Results -->
+            <div class="mk-test-results">
+                <div class="mk-section-header">
+                    <div class="mk-section-title">Latest Test Results</div>
+                </div>
+                <div class="mk-results-grid">
+                    <div class="mk-result-card">
+                        <div class="mk-result-header">Success Rate</div>
+                        <div class="mk-result-value high">78%</div>
+                        <div class="mk-result-desc">Under increased wind disturbances</div>
+                    </div>
+                    <div class="mk-result-card">
+                        <div class="mk-result-header">Collision Rate</div>
+                        <div class="mk-result-value medium">18%</div>
+                        <div class="mk-result-desc">Under increased wind disturbances</div>
+                    </div>
+                    <div class="mk-result-card">
+                        <div class="mk-result-header">Time to Goal</div>
+                        <div class="mk-result-value medium">18 sec</div>
+                        <div class="mk-result-desc">Under increased wind disturbances</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+ 
+    
+    <script>
+        function toSetting(obj, str) {
+            document.getElementById('menu').querySelectorAll('.mk-sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            obj.classList.add('active');
+            // 这里可以添加页面切换逻辑
+        }
+        
+        function showVersionInfo() {
+            const versionInfo = `
+                <div style="padding: 20px;">
+                    <h3 style="color: #00aaff; margin-bottom: 15px;">DRL Drone Navigation System</h3>
+                    <p><strong>版本:</strong> 1.0.0</p>
+                    <p><strong>日期:</strong> 2026-03-07</p>
+                    <p><strong>描述:</strong> Research-oriented DRL Drone Navigation System</p>
+                    <p><strong>开发团队:</strong> AI Navigation Research Team</p>
+                    <p><strong>版权:</strong> © 2026 Research Institute</p>
+                </div>
+            `;
+            
+            // 创建模态框
+            const modal = document.createElement('div');
+            modal.className = 'mk-modal active';
+            modal.innerHTML = `
+                <div class="mk-modal-content">
+                    <div class="mk-modal-header">
+                        <div class="mk-modal-title">版本信息</div>
+                        <button class="mk-modal-close" onclick="this.parentElement.parentElement.parentElement.remove()">×</button>
+                    </div>
+                    <div class="mk-modal-body">
+                        ${versionInfo}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // 点击模态框外部关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.remove();
+                }
+            });
+        }
+        
+        function login(obj, str) {
+            window.location.href = str;
+        }
+        
+function getWindLevelLabel(value) {
+    const numberValue = Number(value);
+
+    if (numberValue <= 2) {
+        return "Low";
+    }
+
+    if (numberValue === 3) {
+        return "Medium";
+    }
+
+    return "High";
+}
+
+function normalizeGoalMode(goalMode) {
+    if (goalMode === "static") {
+        return "Static Goal";
+    }
+
+    if (goalMode === "dynamic") {
+        return "Dynamic Goal";
+    }
+
+    if (goalMode === "random") {
+        return "Random Goal";
+    }
+
+    return "Static Goal";
+}
+
+function runRobustnessTest() {
+    const windLevel = document.getElementById("wind-slider").value;
+
+    const obstacleDensitySelect = document.getElementById("obstacle-density");
+    const goalModeEl = document.querySelector('input[name="goal-mode"]:checked');
+    const mapVariantSelect = document.getElementById("map-variant");
+
+    const mapCode = mapVariantSelect.value;
+    const mapVariantText = mapVariantSelect.options[mapVariantSelect.selectedIndex].text;
+    const obstacleDensity = obstacleDensitySelect.options[obstacleDensitySelect.selectedIndex].text;
+    const goalMode = goalModeEl ? normalizeGoalMode(goalModeEl.value) : "Static Goal";
+    const windLabel = getWindLevelLabel(windLevel);
+
+    alert(
+        "Robustness test started with configuration:\n" +
+        "Wind Level: " + windLabel + "\n" +
+        "Obstacle Density: " + obstacleDensity + "\n" +
+        "Goal Update Mode: " + goalMode + "\n" +
+        "Map Variant: " + mapVariantText
+    );
+
+    window.location.href =
+        "Dashboard.html?map_code=" +
+        encodeURIComponent(mapCode) +
+        "&auto_start=1";
+}
+   
+        
+        // 添加模态框样式
+        const style = document.createElement('style');
+        style.textContent = `
+            .mk-modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.8);
+                z-index: 1000;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .mk-modal.active {
+                display: flex;
+            }
+            
+            .mk-modal-content {
+                background-color: #1e1e1e;
+                border-radius: 8px;
+                padding: 20px;
+                width: 80%;
+                max-width: 400px;
+                position: relative;
+            }
+            
+            .mk-modal-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+            
+            .mk-modal-title {
+                font-size: 18px;
+                font-weight: 500;
+            }
+            
+            .mk-modal-close {
+                width: 30px;
+                height: 30px;
+                background-color: #333;
+                border: none;
+                border-radius: 4px;
+                color: #ffffff;
+                cursor: pointer;
+                font-size: 18px;
+            }
+            
+            .mk-modal-body {
+                color: #ccc;
+                line-height: 1.6;
+            }
+            
+            .mk-modal-body p {
+                margin-bottom: 10px;
+            }
+            
+            .mk-modal-body strong {
+                color: #00aaff;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

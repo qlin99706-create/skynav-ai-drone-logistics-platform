@@ -1,0 +1,21 @@
+{
+  "type": "environment.config",
+  "map_preset": "Rural",
+  "building_density": 4,
+  "moving_obstacle_count": 2,
+  "wind_intensity": 4,
+  "goal_change_frequency": 5,
+  "max_episode_steps": 300,
+  "available_map_presets": [
+    "Urban",
+    "Rural",
+    "Natural",
+    "Industrial"
+  ],
+  "available_goal_modes": [
+    "Static",
+    "Dynamic",
+    "Random"
+  ],
+  "note": "Environment configuration saved from Settings page."
+}

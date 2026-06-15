@@ -1,0 +1,55 @@
+{
+  "type": "observation",
+  "run_id": "RUN-DEMO-001",
+  "scenario_id": "SCN-DEMO-001",
+  "episode_id": "EP-DEMO-001",
+  "timestep": 88,
+  "timestamp": "2026-04-28T13:30:00Z",
+  "drone_id": "Drone-Alpha",
+
+  "position": {
+    "x": 21.6,
+    "y": 14.8,
+    "z": 9.5
+  },
+
+  "linear_velocity": {
+    "x": 1.2,
+    "y": 0.4,
+    "z": -0.1
+  },
+
+  "orientation": {
+    "roll": 3.5,
+    "pitch": 6.8,
+    "yaw": 72.0
+  },
+
+  "angular_velocity": {
+    "x": 0.03,
+    "y": 0.08,
+    "z": 0.15
+  },
+
+  "nearest_obstacle_distance": 4.7,
+
+  "goal_delta": {
+    "x": 38.0,
+    "y": -6.5,
+    "z": 1.2
+  },
+
+  "wind": {
+    "x": 2.5,
+    "y": 1.3,
+    "z": 0.4
+  },
+
+  "collision": false,
+
+  "sensor": {
+    "gps_noise": 0.03,
+    "lidar_available": true,
+    "camera_available": true
+  }
+}

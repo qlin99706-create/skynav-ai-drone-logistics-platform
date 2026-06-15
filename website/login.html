@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - DRL Drone Navigation System</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=5">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #06111f;
+            background-image:
+                linear-gradient(135deg, rgba(4, 12, 24, 0.66), rgba(5, 18, 34, 0.52)),
+                radial-gradient(circle at 18% 22%, rgba(0, 150, 255, 0.12), transparent 34%),
+                radial-gradient(circle at 78% 18%, rgba(0, 220, 180, 0.08), transparent 30%),
+                url("./assets/images/b0e5209e-aead-476c-a11c-8029ee2ab7e7.png");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 160px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 62% 45%, rgba(0, 140, 255, 0.14), transparent 24%),
+                radial-gradient(circle at 86% 74%, rgba(0, 210, 190, 0.10), transparent 28%);
+            filter: blur(22px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+            background-size: 48px 48px;
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .mk-login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mk-login-card {
+            position: relative;
+            overflow: hidden;
+            padding: 42px;
+            border-radius: 32px;
+            background:
+                linear-gradient(160deg, rgba(8, 22, 42, 0.86), rgba(5, 15, 31, 0.76)),
+                radial-gradient(circle at top left, rgba(0, 180, 255, 0.12), transparent 36%),
+                radial-gradient(circle at bottom right, rgba(0, 220, 190, 0.08), transparent 34%);
+            border: 1px solid rgba(135, 205, 255, 0.18);
+            box-shadow:
+                0 32px 82px rgba(0, 0, 0, 0.48),
+                inset 0 1px 0 rgba(255, 255, 255, 0.10),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(24px) saturate(150%);
+            -webkit-backdrop-filter: blur(24px) saturate(150%);
+        }
+
+        .mk-login-card::before {
+            content: "";
+            position: absolute;
+            top: -35%;
+            left: -25%;
+            width: 78%;
+            height: 78%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.10), transparent 62%);
+            transform: rotate(12deg);
+            pointer-events: none;
+        }
+
+        .mk-login-card::after {
+            content: "";
+            position: absolute;
+            inset: 1px;
+            border-radius: 31px;
+            background: linear-gradient(
+                135deg,
+                rgba(255,255,255,0.10),
+                transparent 24%,
+                transparent 72%,
+                rgba(0,190,255,0.09)
+            );
+            opacity: 0.82;
+            pointer-events: none;
+        }
+
+        .mk-login-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .mk-login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .mk-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            font-weight: 800;
+            font-size: 24px;
+            color: #ffffff;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+            text-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+        }
+
+        /* 保留 SN 图标本身，只还原为更克制的品牌块 */
+        .mk-logo-icon {
+            width: 38px;
+            height: 38px;
+            background-color: #00aaff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #06111f;
+            font-size: 15px;
+            font-weight: 800;
+            box-shadow:
+                0 10px 26px rgba(0, 170, 255, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+
+        .mk-login-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .mk-login-subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.60);
+            margin-bottom: 2px;
+        }
+
+        .mk-form-group {
+            margin-bottom: 20px;
+        }
+
+        .mk-form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 650;
+            color: rgba(255, 255, 255, 0.76);
+            margin-bottom: 9px;
+            letter-spacing: 0.01em;
+        }
+
+        .mk-form-input {
+            width: 100%;
+            padding: 15px 18px;
+            background: rgba(7, 22, 42, 0.62);
+            border: 1px solid rgba(150, 210, 255, 0.15);
+            border-radius: 18px;
+            color: #ffffff;
+            outline: none;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.045),
+                0 10px 26px rgba(0, 0, 0, 0.10);
+        }
+
+        .mk-form-input::placeholder {
+            color: rgba(255, 255, 255, 0.34);
+        }
+
+        .mk-form-input:focus {
+            border-color: rgba(0, 200, 255, 0.52);
+            background: rgba(10, 30, 56, 0.72);
+            box-shadow:
+                0 0 0 4px rgba(0, 200, 255, 0.075),
+                0 0 28px rgba(0, 160, 255, 0.13),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 14px;
+            margin-top: 10px;
+            padding: 13px 15px;
+            border-radius: 20px;
+            background: rgba(7, 22, 42, 0.58);
+            border: 1px solid rgba(150, 210, 255, 0.13);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.045),
+                0 10px 26px rgba(0, 0, 0, 0.08);
+        }
+
+        .mk-radio-group {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.76);
+            padding: 6px 8px;
+            border-radius: 13px;
+            transition: all 0.25s ease;
+        }
+
+        .mk-radio-group:hover {
+            background: rgba(255, 255, 255, 0.065);
+            color: #ffffff;
+        }
+
+        .mk-radio-group input {
+            accent-color: #00c8ff;
+            cursor: pointer;
+        }
+
+        .mk-form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 13px;
+        }
+
+        .mk-checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: rgba(255, 255, 255, 0.62);
+            cursor: pointer;
+        }
+
+        .mk-checkbox-container input {
+            accent-color: #00c8ff;
+        }
+
+        .mk-forgot-link {
+            color: #17cfff;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .mk-forgot-link:hover {
+            color: #67e7ff;
+            text-shadow: 0 0 14px rgba(23, 207, 255, 0.22);
+        }
+
+        .mk-login-btn {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid rgba(120, 200, 255, 0.16);
+    border-radius: 18px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 750;
+    cursor: pointer;
+    margin-bottom: 14px;
+    background:
+        linear-gradient(135deg, rgba(10, 40, 78, 0.92), rgba(6, 86, 110, 0.90)),
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.28),
+        0 8px 20px rgba(0, 120, 255, 0.10),
+        inset 0 1px 0 rgba(255,255,255,0.12),
+        inset 0 -1px 0 rgba(255,255,255,0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.25s ease;
+}
+
+.mk-login-btn:hover {
+    transform: translateY(-2px);
+    background:
+        linear-gradient(135deg, rgba(12, 48, 90, 0.96), rgba(7, 98, 122, 0.93)),
+        linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03));
+    box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.34),
+        0 10px 24px rgba(0, 140, 255, 0.14),
+        0 0 18px rgba(0, 180, 255, 0.10),
+        inset 0 1px 0 rgba(255,255,255,0.16);
+}
+
+.mk-login-btn:active {
+    transform: translateY(0) scale(0.985);
+    box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+        .mk-signup-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 18px;
+            color: rgba(255,255,255,0.92);
+            font-size: 15px;
+            font-weight: 650;
+            cursor: pointer;
+            border: 1px solid rgba(150, 210, 255, 0.14);
+            background: rgba(7, 22, 42, 0.56);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: all 0.25s ease;
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.045),
+                0 10px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .mk-signup-btn:hover {
+            background: rgba(12, 34, 62, 0.68);
+            transform: translateY(-1px);
+            box-shadow:
+                0 12px 28px rgba(0, 140, 255, 0.10),
+                inset 0 1px 0 rgba(255,255,255,0.065);
+        }
+
+        .mk-modal-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 10, 18, 0.76);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .mk-modal-content {
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+            border-radius: 28px;
+            width: 90%;
+            max-width: 390px;
+            background:
+                linear-gradient(160deg, rgba(8, 22, 42, 0.88), rgba(5, 15, 31, 0.78)),
+                radial-gradient(circle at top left, rgba(0, 180, 255, 0.11), transparent 42%);
+            border: 1px solid rgba(150, 210, 255, 0.16);
+            box-shadow:
+                0 28px 70px rgba(0,0,0,0.52),
+                inset 0 1px 0 rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+        }
+
+        .mk-modal-header {
+            margin-bottom: 15px;
+            font-size: 19px;
+            color: #ffffff;
+            font-weight: 750;
+        }
+
+        .mk-modal-description {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.58);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .mk-modal-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 10px;
+            border-radius: 16px;
+            border: 1px solid rgba(150, 210, 255, 0.14);
+            color: #ffffff;
+            cursor: pointer;
+            background: rgba(7, 22, 42, 0.56);
+            transition: all 0.25s ease;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(12, 34, 62, 0.68);
+        }
+
+        @media (max-width: 900px) {
+            body {
+                justify-content: center;
+                padding: 24px;
+            }
+
+            .mk-login-container {
+                max-width: 420px;
+            }
+
+            .mk-login-card {
+                padding: 32px 26px;
+                border-radius: 28px;
+            }
+
+            .role-selector {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mk-login-container">
+        <div class="mk-login-card">
+            <div class="mk-login-header">
+                <div class="mk-logo">
+                    <div class="mk-logo-icon">SN</div>
+                    SkyNav Dynamics
+                </div>
+
+                <div class="mk-login-title">Welcome Back</div>
+                <div class="mk-login-subtitle">Sign in to your account</div>
+            </div>
+
+            <form id="login-form">
+                <div class="mk-form-group">
+                    <label class="mk-form-label">Email</label>
+                    <input type="email" class="mk-form-input" id="email" placeholder="Enter your email">
+                </div>
+
+                <div class="mk-form-group">
+                    <label class="mk-form-label">Password</label>
+                    <input type="password" class="mk-form-input" id="password" placeholder="Enter password">
+                </div>
+
+                <div class="mk-form-group">
+                    <label class="mk-form-label">Identify Role</label>
+                    <div class="role-selector">
+                        <label class="mk-radio-group">
+                            <input type="radio" name="userRole" value="research" checked>
+                            <span>Researcher</span>
+                        </label>
+
+                        <label class="mk-radio-group">
+                            <input type="radio" name="userRole" value="company">
+                            <span>Company</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mk-form-options">
+                    <label class="mk-checkbox-container">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+
+                    <span class="mk-forgot-link" onclick="toggleModal(true)">Forgot password?</span>
+                </div>
+
+                <button type="submit" class="mk-login-btn">Log In</button>
+            </form>
+
+            <button class="mk-signup-btn" type="button" onclick="goToSignUp()">Sign Up</button>
+        </div>
+    </div>
+
+    <div class="mk-modal-overlay" id="forgotModal">
+        <div class="mk-modal-content">
+            <div class="mk-modal-header">Reset Password</div>
+
+            <p class="mk-modal-description">
+                Enter your email address to receive a password reset link.
+            </p>
+
+            <input type="email" class="mk-form-input" id="resetEmail" placeholder="email@example.com">
+
+            <div class="mk-modal-footer">
+                <button class="btn-cancel" onclick="toggleModal(false)">Cancel</button>
+                <button class="mk-login-btn" style="margin: 0; flex: 2; font-size: 14px;" onclick="handleReset()">Send Link</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleModal(show) {
+            const modal = document.getElementById('forgotModal');
+            modal.style.display = show ? 'flex' : 'none';
+        }
+
+        function handleReset() {
+            const email = document.getElementById('resetEmail').value.trim();
+
+            if (email) {
+                alert('Password reset link has been sent to your email address.');
+                toggleModal(false);
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+
+        function goToSignUp() {
+            window.location.href = 'register.html';
+        }
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const selectedRole = document.querySelector('input[name="userRole"]:checked').value;
+
+            const demoUser = {
+                name: email || 'Demo User',
+                email: email || 'demo@skynav.com',
+                role: selectedRole
+            };
+
+            sessionStorage.setItem('skynav_current_user', JSON.stringify(demoUser));
+
+            if (selectedRole === 'company') {
+                window.location.href = 'company_portal.html';
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('forgotModal');
+
+            if (event.target === modal) {
+                toggleModal(false);
+            }
+        }
+    </script>
+</body>
+</html>

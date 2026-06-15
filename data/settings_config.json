@@ -1,0 +1,10 @@
+{
+  "type": "settings.config",
+  "runtime_safety_settings": {
+    "safe_distance_threshold": 2,
+    "collision_penalty_weight": 20,
+    "emergency_stop_threshold": 0.5,
+    "logging_frequency": 100,
+    "telemetry_sampling_rate": 10
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "type": "observation",
+  "run_id": "RUN-T3-001",
+  "scenario_id": "SCN-URB-TR-003",
+  "episode_id": "EP-T3-001",
+  "timestep": 9,
+  "timestamp": "2026-06-08T09:36:54.174713+00:00",
+  "drone_id": "Drone-Alpha",
+  "position": {
+    "x": 16.30172348022461,
+    "y": 2.4375321865081787,
+    "z": -4.050960063934326
+  },
+  "linear_velocity": {
+    "x": 2.0622425079345703,
+    "y": 0.3089280128479004,
+    "z": 0.12761354446411133
+  },
+  "orientation": {
+    "roll": 1.544640064239502,
+    "pitch": -2.5522708892822266,
+    "yaw": 8.519669290740373
+  },
+  "angular_velocity": {
+    "x": -0.8097805380821228,
+    "y": -1.43635892868042,
+    "z": -0.049417536705732346,
+    "unit": "rad/s"
+  },
+  "nearest_obstacle_distance": 21.00655271584578,
+  "goal_delta": {
+    "x": 17.315265655517578,
+    "y": 2.6269371509552,
+    "z": 1.0499320030212402
+  },
+  "wind": {
+    "x": -0.17190369963645935,
+    "y": 0.42025795578956604,
+    "z": 0.1137145459651947,
+    "unit": "m/s"
+  },
+  "collision": false,
+  "sensor": {
+    "gps_noise": 0.0,
+    "lidar_available": false,
+    "camera_available": false
+  },
+  "max_steps": 18,
+  "active_map_code": "T3",
+  "simulation_ended": false,
+  "simulation_running": true
+}

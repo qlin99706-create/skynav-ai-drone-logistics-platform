@@ -1,0 +1,25 @@
+{
+  "type": "filtered_action",
+  "run_id": "RUN-T1-001",
+  "scenario_id": "SCN-URB-TR-001",
+  "episode_id": "EP-T1-001",
+  "timestep": 11,
+  "raw_action": {
+    "action_mode": "attitude_thrust",
+    "thrust": 0.0,
+    "roll_command": 0.5,
+    "pitch_command": 0.5,
+    "yaw_command": -1.0
+  },
+  "final_action": {
+    "action_mode": "attitude_thrust",
+    "thrust": 0.0,
+    "roll_command": 0.5,
+    "pitch_command": 0.5,
+    "yaw_command": -1.0
+  },
+  "intervention": false,
+  "intervention_type": "NONE",
+  "trigger_reason": "No intervention",
+  "severity": "None"
+}
