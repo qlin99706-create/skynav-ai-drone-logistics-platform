@@ -1,0 +1,841 @@
+.experiment-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212;
+  color: #ffffff;
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+.experiment-page .mk-main-content {
+  padding: 12px 14px;
+  background-color: #121212;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.experiment-page .mk-page-header {
+  margin-bottom: 14px;
+}
+
+.experiment-page .mk-page-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.experiment-page .mk-page-subtitle {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+.experiment-page .mk-page-note {
+  font-size: 12px;
+  color: #888;
+}
+
+.experiment-page .mk-summary-strip {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-bottom: 14px;
+  padding-bottom: 2px;
+}
+
+.experiment-page .mk-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 10px;
+  min-width: 760px;
+}
+
+.experiment-page .mk-summary-card {
+  background-color: #1e1e1e;
+  border: 1px solid #2e2e2e;
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.experiment-page .mk-summary-label {
+  font-size: 11px;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+
+.experiment-page .mk-summary-value {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.experiment-page .mk-search-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.experiment-page .mk-search-input,
+.experiment-page .mk-filter-select {
+  padding: 8px 12px;
+  background-color: #2a2a2a;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.experiment-page .mk-search-input {
+  flex: 1;
+  min-width: 220px;
+  max-width: 360px;
+}
+
+.experiment-page .mk-filter-select {
+  min-width: 150px;
+}
+
+.experiment-page .mk-search-input:focus,
+.experiment-page .mk-filter-select:focus {
+  outline: none;
+  border-color: #00aaff;
+}
+
+.experiment-page .mk-search-btn {
+  padding: 8px 16px;
+  background-color: #00aaff;
+  border: none;
+  border-radius: 4px;
+  color: #121212;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 13px;
+}
+
+.experiment-page .mk-search-btn:hover {
+  background-color: #0099dd;
+}
+
+.experiment-page .mk-data-table {
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid #2e2e2e;
+}
+
+.experiment-page .mk-table-header,
+.experiment-page .mk-table-row {
+  display: grid;
+  grid-template-columns:
+    32px
+    1.15fr
+    0.9fr
+    0.85fr
+    0.9fr
+    0.8fr
+    0.8fr
+    0.95fr
+    1fr
+    0.75fr
+    1.45fr;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+.experiment-page .mk-table-header {
+  background-color: #2a2a2a;
+  padding: 10px 12px;
+  font-weight: 600;
+  align-items: start;
+  font-size: 12px;
+}
+
+.experiment-page .mk-table-row {
+  padding: 10px 12px;
+  border-bottom: 1px solid #333;
+  align-items: center;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.experiment-page .mk-table-row:last-child {
+  border-bottom: none;
+}
+
+.experiment-page .mk-table-row:hover {
+  background-color: #252525;
+}
+
+.experiment-page .mk-table-header > div,
+.experiment-page .mk-table-row > div {
+  min-width: 0;
+  word-break: break-word;
+}
+
+.experiment-page .mk-table-checkbox {
+  width: 16px;
+  height: 16px;
+  background-color: #2a2a2a;
+  border: 1px solid #555;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.experiment-page .mk-table-checkbox.checked {
+  background-color: #00aaff;
+  border-color: #00aaff;
+  color: #121212;
+}
+
+.experiment-page .mk-split-pill,
+.experiment-page .mk-status-pill {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.experiment-page .split-train {
+  background-color: rgba(0, 170, 255, 0.15);
+  color: #00aaff;
+}
+
+
+
+.experiment-page .split-test {
+  background-color: rgba(0, 255, 136, 0.15);
+  color: #00ff88;
+}
+
+.experiment-page .split-robustness {
+  background-color: rgba(255, 102, 102, 0.15);
+  color: #ff6666;
+}
+
+.experiment-page .status-ready {
+  background-color: rgba(0, 255, 136, 0.15);
+  color: #00ff88;
+}
+
+.experiment-page .status-active {
+  background-color: rgba(0, 170, 255, 0.15);
+  color: #00aaff;
+}
+
+.experiment-page .status-review {
+  background-color: rgba(255, 193, 7, 0.15);
+  color: #ffd54f;
+}
+
+.experiment-page .mk-table-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.experiment-page .mk-table-action-btn {
+  padding: 3px 8px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background-color: #333;
+  cursor: pointer;
+  font-size: 11px;
+  transition: background-color 0.2s, transform 0.1s;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.experiment-page .mk-table-action-btn:hover {
+  background-color: #444;
+}
+
+.experiment-page .mk-table-action-btn:active {
+  transform: scale(0.98);
+}
+
+.experiment-page .mk-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.experiment-page .mk-pagination-info {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.experiment-page .mk-pagination-controls {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.experiment-page .mk-pagination-btn {
+  padding: 6px 10px;
+  background-color: #333;
+  border: 1px solid #555;
+  border-radius: 4px;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.2s;
+}
+
+.experiment-page .mk-pagination-btn:hover {
+  background-color: #444;
+}
+
+.experiment-page .mk-pagination-btn.active {
+  background-color: #00aaff;
+  border-color: #00aaff;
+  color: #121212;
+  font-weight: 600;
+}
+
+.experiment-page .mk-pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.experiment-page .mk-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.82) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 99999 !important;
+  padding: 20px !important;
+}
+
+.experiment-page .mk-modal {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: 760px !important;
+  height: auto !important;
+  max-height: 86vh !important;
+  background: #1e1e1e !important;
+  border: 1px solid #333 !important;
+  border-radius: 10px !important;
+  overflow: auto !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+.experiment-page .mk-modal-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 14px 16px !important;
+  background: #252525 !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+.experiment-page .mk-modal-title {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+}
+
+.experiment-page .mk-modal-close {
+  width: 32px !important;
+  height: 32px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  background: #333 !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  font-size: 18px !important;
+}
+
+.experiment-page .mk-modal-body {
+  display: block !important;
+  padding: 16px !important;
+  color: #ffffff !important;
+}
+
+.experiment-page .mk-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.experiment-page .mk-detail-card {
+  background: #252525;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.experiment-page .mk-detail-label {
+  font-size: 11px;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+.experiment-page .mk-detail-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.experiment-page .mk-preview-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.experiment-page .mk-real-map-preview {
+  background: #181818;
+  border: 1px solid #333;
+  border-radius: 10px;
+  height: 240px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.experiment-page .mk-real-map-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.experiment-page .mk-preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.experiment-page .mk-preview-card {
+  background: #252525;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.experiment-page .mk-preview-card h4 {
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #00aaff;
+}
+
+.experiment-page .mk-preview-card p,
+.experiment-page .mk-preview-card li {
+  font-size: 12px;
+  color: #ddd;
+  line-height: 1.5;
+}
+
+.experiment-page .mk-preview-card ul {
+  padding-left: 18px;
+}
+
+@media (max-width: 1200px) {
+  .experiment-page .mk-table-header,
+  .experiment-page .mk-table-row {
+    grid-template-columns:
+      28px
+      1.05fr
+      0.8fr
+      0.8fr
+      0.8fr
+      0.75fr
+      0.75fr
+      0.85fr
+      0.95fr
+      0.7fr
+      1.35fr;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 900px) {
+  .experiment-page .mk-preview-layout,
+  .experiment-page .mk-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .experiment-page .mk-main-content {
+    padding: 10px;
+  }
+
+  .experiment-page .mk-page-title {
+    font-size: 18px;
+  }
+
+  .experiment-page .mk-search-btn {
+    width: 100%;
+  }
+
+  .experiment-page .mk-summary-grid {
+    min-width: 760px;
+  }
+}
+
+/* =========================
+   Experiment Page Visual Upgrade
+   Match Dashboard / Login / Register theme
+   Only visual style changes
+========================= */
+
+.experiment-page {
+  background-color: #06111f !important;
+  background-image:
+    linear-gradient(135deg, rgba(4, 12, 24, 0.82), rgba(5, 18, 34, 0.72)),
+    radial-gradient(circle at 18% 22%, rgba(0, 150, 255, 0.12), transparent 34%),
+    radial-gradient(circle at 78% 18%, rgba(0, 220, 180, 0.08), transparent 30%),
+    url("/assets/images/b0e5209e-aead-476c-a11c-8029ee2ab7e7.png") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+.experiment-page .mk-main-content {
+  background:
+    linear-gradient(135deg, rgba(4, 12, 24, 0.72), rgba(5, 18, 34, 0.56)),
+    radial-gradient(circle at 24% 16%, rgba(0, 150, 255, 0.10), transparent 34%),
+    radial-gradient(circle at 82% 80%, rgba(0, 220, 180, 0.08), transparent 32%) !important;
+}
+
+/* Page text */
+.experiment-page .mk-page-title {
+  color: #ffffff !important;
+}
+
+.experiment-page .mk-page-subtitle {
+  color: rgba(255, 255, 255, 0.70) !important;
+}
+
+.experiment-page .mk-page-note {
+  color: rgba(255, 255, 255, 0.52) !important;
+}
+
+/* Summary cards */
+.experiment-page .mk-summary-card {
+  background:
+    linear-gradient(160deg, rgba(8, 22, 42, 0.86), rgba(5, 15, 31, 0.76)),
+    radial-gradient(circle at top left, rgba(0, 180, 255, 0.10), transparent 38%) !important;
+  border: 1px solid rgba(135, 205, 255, 0.16) !important;
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+}
+
+.experiment-page .mk-summary-label {
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+
+.experiment-page .mk-summary-value {
+  color: #ffffff !important;
+}
+
+/* Search input and filter */
+.experiment-page .mk-search-input,
+.experiment-page .mk-filter-select {
+  background: rgba(7, 22, 42, 0.62) !important;
+  border: 1px solid rgba(150, 210, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+.experiment-page .mk-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.38) !important;
+}
+
+.experiment-page .mk-search-input:focus,
+.experiment-page .mk-filter-select:focus {
+  border-color: #00aaff !important;
+  box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.12) !important;
+}
+
+/* Search button */
+.experiment-page .mk-search-btn {
+  background: #00aaff !important;
+  border: 1px solid #00aaff !important;
+  color: #06111f !important;
+}
+
+.experiment-page .mk-search-btn:hover {
+  background: #0099dd !important;
+}
+
+/* Table container */
+.experiment-page .mk-data-table {
+  background:
+    linear-gradient(160deg, rgba(8, 22, 42, 0.86), rgba(5, 15, 31, 0.76)),
+    radial-gradient(circle at top left, rgba(0, 180, 255, 0.10), transparent 38%) !important;
+  border: 1px solid rgba(135, 205, 255, 0.16) !important;
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+}
+
+/* Table header */
+.experiment-page .mk-table-header {
+  background:
+    linear-gradient(135deg, rgba(8, 22, 42, 0.88), rgba(5, 15, 31, 0.76)) !important;
+  border-bottom: 1px solid rgba(135, 205, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+/* Table rows */
+.experiment-page .mk-table-row {
+  background: rgba(7, 22, 42, 0.32) !important;
+  border-bottom: 1px solid rgba(135, 205, 255, 0.10) !important;
+  color: #ffffff !important;
+}
+
+.experiment-page .mk-table-row:hover {
+  background: rgba(12, 34, 62, 0.72) !important;
+}
+
+.experiment-page .mk-table-row span {
+  color: inherit;
+}
+
+/* Checkbox */
+.experiment-page .mk-table-checkbox {
+  background: rgba(7, 22, 42, 0.72) !important;
+  border: 1px solid rgba(150, 210, 255, 0.22) !important;
+}
+
+.experiment-page .mk-table-checkbox.checked {
+  background: #00aaff !important;
+  border-color: #00aaff !important;
+}
+
+/* Pills */
+.experiment-page .mk-split-pill,
+.experiment-page .mk-status-pill {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.experiment-page .split-train {
+  background-color: rgba(0, 170, 255, 0.16) !important;
+  color: #00c8ff !important;
+}
+
+.experiment-page .status-ready {
+  background-color: rgba(0, 220, 100, 0.16) !important;
+  color: #00dc64 !important;
+}
+
+/* Action buttons */
+.experiment-page .mk-table-action-btn {
+  background: rgba(7, 22, 42, 0.72) !important;
+  border: 1px solid rgba(150, 210, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
+.experiment-page .mk-table-action-btn:hover {
+  background: rgba(12, 34, 62, 0.88) !important;
+}
+
+/* Restore original action button colors */
+.experiment-page .mk-table-actions .mk-table-action-btn:nth-child(1) {
+  background: rgba(7, 22, 42, 0.72) !important;
+  border-color: #00aaff !important;
+  color: #00c8ff !important;
+}
+
+.experiment-page .mk-table-actions .mk-table-action-btn:nth-child(2) {
+  background: rgba(7, 22, 42, 0.72) !important;
+  border-color: #ffd400 !important;
+  color: #ffd400 !important;
+}
+
+.experiment-page .mk-table-actions .mk-table-action-btn:nth-child(3) {
+  background: rgba(7, 22, 42, 0.72) !important;
+  border-color: #00ff66 !important;
+  color: #00ff66 !important;
+}
+
+.experiment-page .mk-table-actions .mk-table-action-btn:nth-child(1):hover {
+  background: rgba(0, 170, 255, 0.12) !important;
+}
+
+.experiment-page .mk-table-actions .mk-table-action-btn:nth-child(2):hover {
+  background: rgba(255, 212, 0, 0.12) !important;
+}
+
+.experiment-page .mk-table-actions .mk-table-action-btn:nth-child(3):hover {
+  background: rgba(0, 255, 102, 0.12) !important;
+}
+
+/* Pagination */
+.experiment-page .mk-pagination-info {
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+
+.experiment-page .mk-pagination-btn {
+  background: rgba(7, 22, 42, 0.72) !important;
+  border: 1px solid rgba(150, 210, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+.experiment-page .mk-pagination-btn.active {
+  background: #00aaff !important;
+  border-color: #00aaff !important;
+  color: #06111f !important;
+}
+
+/* Modal visual sync */
+.experiment-page .mk-modal {
+  background:
+    linear-gradient(160deg, rgba(8, 22, 42, 0.94), rgba(5, 15, 31, 0.90)),
+    radial-gradient(circle at top left, rgba(0, 180, 255, 0.12), transparent 38%) !important;
+  border: 1px solid rgba(135, 205, 255, 0.18) !important;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.experiment-page .mk-modal-header {
+  background:
+    linear-gradient(135deg, rgba(8, 22, 42, 0.92), rgba(5, 15, 31, 0.82)) !important;
+  border-bottom: 1px solid rgba(135, 205, 255, 0.14) !important;
+}
+
+.experiment-page .mk-modal-close {
+  background: rgba(7, 22, 42, 0.72) !important;
+  border: 1px solid rgba(150, 210, 255, 0.16) !important;
+}
+
+.experiment-page .mk-detail-card,
+.experiment-page .mk-preview-card,
+.experiment-page .mk-real-map-preview {
+  background: rgba(7, 22, 42, 0.62) !important;
+  border: 1px solid rgba(150, 210, 255, 0.13) !important;
+}
+
+.experiment-page .mk-preview-card h4 {
+  color: #00c8ff !important;
+}
+
+/* Scenario Dataset: execution-state additions */
+
+.experiment-page .status-not-executed {
+  background-color: rgba(160, 160, 160, 0.16);
+  color: #c7c7c7;
+}
+
+.experiment-page .status-missing {
+  background-color: rgba(255, 102, 102, 0.15);
+  color: #ff8a8a;
+}
+
+.experiment-page .mk-table-action-btn:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+  border-color: #555;
+  color: #888;
+}
+
+.experiment-page .mk-table-action-btn:disabled:hover {
+  background-color: #333;
+}
+
+.experiment-page .mk-data-table {
+  overflow-x: auto;
+}
+
+.experiment-page .mk-table-header.mk-training-table,
+.experiment-page .mk-table-row.mk-training-table {
+  display: grid;
+  grid-template-columns:
+    46px
+    minmax(170px, 1.25fr)
+    minmax(130px, 1fr)
+    minmax(150px, 1.15fr)
+    minmax(175px, 1.3fr)
+    minmax(165px, 1.2fr)
+    minmax(145px, 1.05fr)
+    minmax(115px, 0.9fr)
+    minmax(105px, 0.85fr)
+    minmax(145px, 1.05fr);
+  min-width: 1360px;
+}
+
+.experiment-page .training-cell-subtle {
+  display: inline-block;
+  margin-top: 4px;
+  color: #9fb3c8;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.experiment-page .mk-empty-table-message {
+  padding: 28px 20px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  border-top: 1px solid rgba(135, 205, 255, 0.12);
+}
+
+/* Scenario search feedback */
+
+.experiment-page .mk-search-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 18px;
+  margin: -5px 0 12px;
+  padding-left: 2px;
+  font-size: 12px;
+  color: rgba(214, 232, 248, 0.72);
+}
+
+.experiment-page .mk-search-feedback-loading {
+  color: #00bfff;
+}
+
+.experiment-page .mk-search-btn:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+.experiment-page .mk-search-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(0, 191, 255, 0.28);
+  border-top-color: #00bfff;
+  border-radius: 50%;
+  animation: experiment-search-spin 0.75s linear infinite;
+}
+
+@keyframes experiment-search-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

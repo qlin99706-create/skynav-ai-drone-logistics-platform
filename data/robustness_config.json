@@ -1,0 +1,33 @@
+{
+    "type": "robustness.config",
+    "benchmark_version": "bench_v1",
+    "created_by": "Hussein",
+    "description": "Robustness stress-test configuration executed by run_live_gauntlet.py. Each run in the manifest is evaluated twice: a nominal baseline pass and a robustness pass with elevated wind disturbance. Parameters below reflect the exact configuration applied in code; no synthetic values.",
+    "evaluation_config": {
+        "max_steps": 3000,
+        "active_phase": 6,
+        "episodes_per_model_per_map": 30,
+        "goal_threshold_m": 3.0,
+        "maps": ["T1_OpenUrbanGrid", "T2_MediumCityBlocks"],
+        "algorithms": ["PPO", "A_STAR", "DIJKSTRA", "RRT"]
+    },
+    "conditions": [
+        {
+            "condition_id": "COND-NOMINAL",
+            "name": "Nominal",
+            "wind_strength_mps": 1.5,
+            "wind_model": "horizontal vector at uniform-random heading; vertical component bounded to +/-12% of strength",
+            "wind_enabled": "stochastic per episode (phase-6 schedule)",
+            "purpose": "Baseline performance under standard operating conditions."
+        },
+        {
+            "condition_id": "COND-WIND-HIGH",
+            "name": "Elevated Wind Disturbance",
+            "wind_strength_mps": 6.0,
+            "wind_model": "horizontal vector at uniform-random heading; vertical component bounded to +/-12% of strength",
+            "wind_enabled": "forced on for every episode in the robustness pass",
+            "purpose": "Stress-test reactive disturbance rejection. DRL (PPO) responds via learned sensor-reactive control; classical planners execute open-loop proportional tracking against static occupancy maps and cannot compensate for real-time disturbance."
+        }
+    ],
+    "notes": "Wind is the single stress axis exercised in this benchmark. Additional axes (moving obstacles, dynamic goals, unfamiliar-map generalisation) were not executed and are not represented here. Robustness results are written to data/robustness/robustness_results_{run_id}_bench_v1.json."
+}

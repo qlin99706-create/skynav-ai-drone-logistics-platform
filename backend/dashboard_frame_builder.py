@@ -5,8 +5,8 @@ def build_dashboard_frame(
     training_metrics: dict,
     runtime_alerts: dict
 ) -> dict:
+    
     summary = training_metrics.get("summary", {})
-
     return {
         "type": "dashboard.frame",
         "run_id": observation.get("run_id"),
@@ -16,7 +16,6 @@ def build_dashboard_frame(
         "max_steps": observation.get("max_steps", 11),
         "timestamp": observation.get("timestamp"),
         "drone_id": observation.get("drone_id"),
-
         "observation": {
             "position": observation.get("position", {}),
             "linear_velocity": observation.get("linear_velocity", {}),
@@ -27,7 +26,6 @@ def build_dashboard_frame(
             "wind": observation.get("wind", {}),
             "collision": observation.get("collision")
         },
-
         "action_output": filtered_action.get("final_action", raw_action),
 
         "episode_summary": {

@@ -1,7 +1,10 @@
 # SkyNav AI: DRL-Based Autonomous Drone Navigation & Logistics Platform
 
-SkyNav AI is a research-oriented web platform for autonomous drone navigation, logistics mission monitoring, and runtime safety visualisation. The system integrates Deep Reinforcement Learning (DRL), JSON-based simulation data, FastAPI backend services, and HTML dashboard interfaces to demonstrate how autonomous drones can be monitored, evaluated, and controlled in dynamic urban environments.
+SkyNav AI is a research-oriented web platform for autonomous drone navigation, runtime safety monitoring, reinforcement learning training visualisation, evaluation comparison, robustness testing, and company-side delivery mission management.
 
+The system is built with a **React + Vite frontend**, a **FastAPI backend**, JSON-based simulation data, and a PPO model integration interface. It demonstrates how autonomous drones can be monitored, evaluated, and controlled in dynamic urban environments.
+
+Project title:
 
 **Deep Reinforcement Learning-Based Autonomous Drone Navigation in Dynamic Environments**
 
@@ -11,192 +14,101 @@ SkyNav AI is a research-oriented web platform for autonomous drone navigation, l
 
 Autonomous drones are increasingly used in logistics, smart cities, inspection, and last-mile delivery. However, real-world urban environments are dynamic and uncertain. Drones must deal with static obstacles, moving obstacles, wind disturbance, changing target points, and runtime safety constraints.
 
-This project uses a DRL-based approach, mainly Proximal Policy Optimization (PPO), to support adaptive drone navigation and collision avoidance. The current implementation provides a FastAPI backend and an HTML-based dashboard system for replaying drone trajectory data, monitoring drone observations, applying runtime safety filters, displaying training results, and evaluating navigation performance.
+This project uses a Deep Reinforcement Learning approach, mainly **Proximal Policy Optimization (PPO)**, to support adaptive drone navigation and collision avoidance. The current system provides a React-based dashboard interface and a FastAPI backend for simulation replay, drone observation monitoring, safety filtering, training result visualisation, evaluation comparison, robustness testing, and logistics mission management.
 
-In addition to the research dashboard, the system also includes a company-facing delivery portal for logistics mission monitoring.
+The system includes two major user flows:
+
+1. **Researcher View**
+   Used for DRL simulation monitoring, drone state inspection, training result analysis, runtime alert monitoring, evaluation, robustness testing, and system settings.
+
+2. **Company Portal**
+   Used for delivery mission creation, mission monitoring, live delivery trajectory display, delivery progress tracking, and logistics status management.
 
 ---
 
 ## 2. Key Features
 
-* Live simulation dashboard for drone trajectory replay
-* FastAPI backend for API integration and data services
-* JSON-driven observation, trajectory, action, training, and evaluation data
-* PPO model integration interface
-* Runtime safety filtering for policy output
-* Runtime alert generation for collision risk and unsafe actions
+* React + Vite single-page frontend
+* FastAPI backend API services
+* Sidebar navigation with React Router
+* Login and registration demo
+* Research dashboard for DRL drone simulation
+* Live simulation monitor with map selection
+* Support for T1 / T2 / T3 simulation maps
+* Image-based and video-based simulation replay
+* Real-time state and observation display
+* Runtime safety and alert monitor
+* Drone trajectory monitor
 * Training metrics dashboard
-* Evaluation and robustness testing pages
-* Environment and runtime settings management
-* Basic login and registration demo
-* Company portal for drone delivery mission monitoring
+* Evaluation and algorithm comparison page
+* Robustness testing page
+* Environment, PPO, runtime, and safety settings page
+* Company delivery mission portal
+* JSON-based data integration
+* PPO model loading interface
+* One-click startup scripts for backend and frontend
 
 ---
 
 ## 3. System Architecture
 
-The current prototype follows this workflow:
-
 ```text
-Simulation Data / Replay Data / Model Output
+Simulation Data / PPO Model / JSON Files
                     ↓
-            FastAPI Backend
+              FastAPI Backend
                     ↓
-      REST API Endpoints + JSON Data Layer
+          REST API Endpoints
                     ↓
-          HTML Dashboard Interfaces
+        React + Vite Frontend
                     ↓
- Monitoring / Evaluation / Runtime Safety / Logistics Portal
+ Dashboard / Training / Runtime Safety / Evaluation / Company Portal
 ```
 
-The backend reads JSON-based observation, trajectory, training, runtime alert, and evaluation files from the `data/` folder. The frontend pages fetch data from backend API endpoints and display drone state, simulation progress, runtime safety status, training performance, evaluation results, and delivery mission information.
+The backend reads JSON-based observation, trajectory, training, runtime alert, evaluation, settings, and simulation data from the `data/` folder. The React frontend calls backend API endpoints and displays the data through dashboard cards, charts, tables, forms, and navigation pages.
 
 ---
 
-## 4. Project Structure
+
+
+## 4. Main Frontend Pages
+
+The React frontend contains the following main pages:
 
 ```text
-DRL_DRONE_WEBSITE/
-├── adapters/
-│   ├── __init__.py
-│   ├── cho_adapter.py
-│   └── woo_adapter.py
-│
-├── backend/
-│   ├── __init__.py
-│   ├── app.py
-│   ├── dashboard_frame_builder.py
-│   ├── data_loader.py
-│   └── safety_filter.py
-│
-├── data/
-│   ├── action_bounds.json
-│   ├── dashboard_frame.json
-│   ├── filtered_action.json
-│   ├── runtime_alerts.json
-│   ├── observation_latest.json
-│   ├── trajectory_history.json
-│   ├── raw_action.json
-│   ├── scenarios.json
-│   ├── settings_config.json
-│   ├── environment_config.json
-│   ├── training_metrics_RUN-xxxx.json
-│   └── checkpoint_manifest_RUN-xxxx.json
-│
-├── models/
-│   ├── A_algorithm.py
-│   ├── Dijkstra_algorithm.py
-│   ├── ppo_algorithm.py
-│   ├── RRT_algorithm.py
-│   └── ppo_v1.pt
-│
-├── website/
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   ├── Dashboard.html
-│   ├── Drone.html
-│   ├── Experiment.html
-│   ├── Runtime.html
-│   ├── Training.html
-│   ├── evaluation.html
-│   ├── robustness.html
-│   ├── setting.html
-│   ├── company_portal.html
-│   ├── jquery-1.7.1.min.js
-│   └── assets/
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
+Login.jsx              Login page
+Register.jsx           Account registration page
+Dashboard.jsx          Live simulation monitor
+Experiment.jsx         Simulation scenario dataset page
+Drone.jsx              Drone state and trajectory monitor
+Training.jsx           RL training dashboard
+Runtime.jsx            Runtime safety and alert monitor
+Evaluation.jsx         Evaluation and comparison page
+Robustness.jsx         Robustness testing page
+Setting.jsx            Research settings page
+CompanyPortal.jsx      Company delivery mission portal
+MainLayout.jsx         Research dashboard layout, top bar, and sidebar
 ```
 
-> Note: The trained PPO model file `models/ppo_v1.pt` is not included in the repository by default because model weight files can be large. To enable model-based inference, place the trained model manually at `models/ppo_v1.pt`.
+The old `website/` folder is kept only as a legacy HTML backup. The current frontend should be opened through the React Vite server.
 
 ---
 
-## 5. Main Modules
+## 5. Backend API Endpoints
 
-### 5.1 Backend
-
-The backend is implemented using FastAPI.
-
-Main responsibilities:
-
-* Load observation and trajectory JSON data
-* Start, stop, and step through simulation replay
-* Load PPO model output when available
-* Apply runtime safety filters to raw policy actions
-* Generate runtime safety alerts
-* Serve dashboard frame data
-* Provide training, evaluation, robustness, and settings APIs
-* Serve frontend HTML pages as static files
-
-Important backend files:
-
-```text
-backend/app.py
-backend/data_loader.py
-backend/safety_filter.py
-backend/dashboard_frame_builder.py
-```
-
-### 5.2 Frontend
-
-The frontend is built with HTML, CSS, JavaScript, and jQuery. It uses a dark technical dashboard style for research monitoring and logistics operation display.
-
-Main pages:
-
-```text
-website/index.html              Main system shell and sidebar navigation
-website/Dashboard.html          Live simulation monitor
-website/Drone.html              Drone state and trajectory monitor
-website/Experiment.html         Scenario dataset and simulation launcher
-website/Training.html           RL training dashboard
-website/Runtime.html            Runtime safety and alert monitor
-website/evaluation.html         Evaluation and algorithm comparison
-website/robustness.html         Robustness testing page
-website/setting.html            Environment and runtime settings
-website/login.html              Login page
-website/register.html           Sign up page
-website/company_portal.html     Company delivery mission portal
-```
-
-### 5.3 Data Layer
-
-The system uses JSON files as an intermediate integration layer between simulation output, model output, backend APIs, and frontend visualisation.
-
-Examples:
-
-```text
-data/observation_latest.json
-data/trajectory_history.json
-data/raw_action.json
-data/filtered_action.json
-data/runtime_alerts.json
-data/dashboard_frame.json
-data/scenarios.json
-data/settings_config.json
-data/environment_config.json
-data/training_metrics_RUN-xxxx.json
-data/checkpoint_manifest_RUN-xxxx.json
-```
-
----
-
-## 6. API Endpoints
-
-Important API endpoints include:
+Important backend API endpoints include:
 
 ```text
 GET  /api/health
+
 GET  /api/observation/latest
 GET  /api/dashboard/frame
+
 GET  /api/action/raw
 GET  /api/action/filtered
 GET  /api/action/bounds
-GET  /api/runtime/alerts
 POST /api/safety/filter
+
+GET  /api/runtime/alerts
 
 POST /api/simulation/start
 POST /api/simulation/stop
@@ -209,11 +121,13 @@ GET  /api/training/runs/{run_id}/checkpoints
 
 GET  /api/scenarios
 GET  /api/trajectory/{episode_id}
+
 GET  /api/evaluation/result
 GET  /api/robustness/results
 
 GET  /api/environment/config
 POST /api/environment/config
+
 GET  /api/settings
 POST /api/settings
 
@@ -223,64 +137,134 @@ POST /api/auth/login
 
 ---
 
-## 7. Installation
+## 6. Technology Stack
 
-### Step 1: Clone the repository
+### Frontend
 
-```bash
-git clone https://github.com/your-username/skynav-ai-drone-logistics-platform.git
-cd skynav-ai-drone-logistics-platform
+* React
+* Vite
+* React Router
+* JavaScript
+* CSS
+* HTML
+* Canvas-based chart rendering
+* LocalStorage / SessionStorage for demo state
+
+### Backend
+
+* Python
+* FastAPI
+* Uvicorn
+* PyTorch
+* NumPy
+* JSON-based data loading
+
+### Data and Model
+
+* JSON files for observation, trajectory, action, training, runtime, settings, and evaluation data
+* PPO model file interface
+* Map images and simulation videos
+
+---
+
+## 7. How to Run the System
+
+This project should not be opened by double-clicking HTML files. It must be run as a local web system with both backend and frontend services.
+
+### Step 1: Start the backend
+
+Double-click:
+
+```text
+start_backend.bat
 ```
 
-If your repository uses a different name, replace the repository URL and folder name accordingly.
-
-### Step 2: Create a virtual environment
+Or run this command from the project root:
 
 ```bash
-python -m venv venv
+.\Scripts\uvicorn.exe backend.app:app --reload --port 8000
 ```
 
-Activate the virtual environment.
+When the backend starts successfully, the terminal should show:
 
-Windows:
-
-```bash
-venv\Scripts\activate
+```text
+Uvicorn running on http://127.0.0.1:8000
+Application startup complete.
 ```
 
-macOS / Linux:
+Keep this terminal window open.
 
-```bash
-source venv/bin/activate
+---
+
+### Step 2: Start the frontend
+
+Double-click:
+
+```text
+start_frontend.bat
 ```
 
-### Step 3: Install dependencies
+Or run these commands manually:
 
 ```bash
-pip install -r requirements.txt
+cd frontend
+npm.cmd run dev
+```
+
+When the frontend starts successfully, the terminal should show a local URL such as:
+
+```text
+http://localhost:5173/
+```
+
+If port `5173` is already in use, Vite may automatically use another port such as `5174` or `5175`.
+
+---
+
+### Step 3: Open the website
+
+Open the browser and visit:
+
+```text
+http://localhost:5173/login
+```
+
+If Vite uses another port, use that port instead. For example:
+
+```text
+http://localhost:5175/login
 ```
 
 ---
 
-## 8. Running the System
+## 8. One-Click Startup Scripts
 
-Run the FastAPI backend from the project root:
-
-```bash
-uvicorn backend.app:app --reload
-```
-
-Then open the system in a browser:
+The project includes two Windows batch scripts:
 
 ```text
-http://127.0.0.1:8000
+start_backend.bat
+start_frontend.bat
 ```
 
-The backend health check can be accessed at:
+`start_backend.bat` starts the FastAPI backend:
 
-```text
-http://127.0.0.1:8000/api/health
+```bat
+@echo off
+cd /d %~dp0
+.\Scripts\uvicorn.exe backend.app:app --reload --port 8000
+pause
 ```
+
+`start_frontend.bat` starts the React Vite frontend:
+
+```bat
+@echo off
+cd /d %~dp0frontend
+npm.cmd run dev
+pause
+```
+
+Both terminal windows must remain open while using the system.
 
 ---
 
@@ -292,17 +276,7 @@ The backend expects the trained PPO model file at:
 models/ppo_v1.pt
 ```
 
-The file `ppo_v1.pt` is not included in this repository by default because trained model files are often large and should not be uploaded directly to a normal GitHub repository.
-
-If the model file is not available, the system can still run as a JSON/replay-based dashboard prototype. In this case, model-based action inference may be inactive, but the dashboard, simulation replay, safety monitoring, training metrics, evaluation pages, and logistics portal can still be demonstrated using the provided JSON data.
-
-To enable PPO model loading, manually place the trained model file here:
-
-```text
-models/ppo_v1.pt
-```
-
-For large model version control, Git LFS can be used in future development.
+The system can still run as a JSON/replay-based dashboard prototype if the model file is unavailable. In that case, model-based inference may be inactive, but dashboard display, simulation replay, runtime alert monitoring, training metrics, evaluation pages, robustness testing, and the company portal can still be demonstrated using the provided JSON data.
 
 ---
 
@@ -316,39 +290,9 @@ The local file:
 data/users.json
 ```
 
-is ignored by Git and should not be uploaded because it may contain user emails and passwords. In a production system, authentication should be implemented with hashed passwords, database storage, and proper access control.
+should not be uploaded publicly if it contains real user emails or passwords.
 
+In a production environment, authentication should use password hashing, database storage, session management, and proper access control.
 
-
----
-
-## 11. Future Improvements
-
-* Add real-time AirSim integration
-* Improve authentication and user management
-* Add database support
-* Add WebSocket-based real-time telemetry streaming
-* Add more benchmark algorithms such as A*, RRT, and Dijkstra
-* Add downloadable experiment reports
-* Improve responsive design for different screen sizes
-* Add unit tests and backend API tests
-* Add deployment support for cloud hosting
-
----
-
-## 12. Technology Stack
-
-* Python
-* FastAPI
-* Uvicorn
-* PyTorch
-* NumPy
-* HTML
-* CSS
-* JavaScript
-* jQuery
-* JSON-based data integration
-
----
 
 

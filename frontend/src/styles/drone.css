@@ -1,0 +1,826 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+       
+
+        .drone-page {
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+    overflow-y: auto;
+}
+
+.drone-page .mk-main-content {
+    padding: 14px 16px;
+    background-color: #121212;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-width: 0;
+    min-height: calc(100vh - 76px);
+}
+
+        .mk-page-header {
+            margin-bottom: 14px;
+        }
+
+        .mk-page-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .mk-page-subtitle {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .mk-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 6px;
+        }
+
+        .drone-page .mk-tab {
+    padding: 8px 16px;
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 13px;
+    color: #ffffff;
+}
+
+        .mk-tab.active {
+            background-color: #00aaff;
+            color: #121212;
+            border-color: #00aaff;
+            font-weight: 600;
+        }
+
+        .mk-tab-content {
+            display: none;
+        }
+
+        .mk-tab-content.active {
+            display: block;
+        }
+
+        /* State tab: restore original larger look */
+        .mk-state-inspector {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #2e2e2e;
+        }
+
+        .mk-state-header {
+            font-weight: 500;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .mk-state-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .mk-state-item {
+            background-color: #2a2a2a;
+            border-radius: 4px;
+            padding: 10px;
+        }
+
+        .mk-state-label {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        .mk-state-value {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Trajectory tab: keep compact style */
+        .mk-trajectory-monitor {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 1px solid #2e2e2e;
+        }
+
+        .mk-trajectory-header {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .mk-trajectory-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mk-map-control-btn {
+            padding: 5px 10px;
+            background-color: #333;
+            border: 1px solid #555;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            color: #fff;
+        }
+
+        .mk-map-control-btn:hover {
+            background-color: #444;
+        }
+
+        .mk-trajectory-chart {
+    width: 100%;
+    height: 320px;
+    background-color: #202020;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+        #trajectory-svg {
+    display: block;
+    background-color: #252525;
+    border-radius: 4px;
+}
+
+.trajectory-label {
+    fill: #aaa;
+    font-size: 11px;
+}
+
+.trajectory-point-label {
+    fill: #ddd;
+    font-size: 10px;
+}
+
+        
+
+        
+        /* Optimized trajectory table */
+.mk-trajectory-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.mk-trajectory-summary-card {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.mk-trajectory-summary-label {
+    font-size: 11px;
+    color: #aaa;
+    margin-bottom: 4px;
+}
+
+.mk-trajectory-summary-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mk-table-scroll {
+    max-height: 360px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background-color: #181818;
+}
+
+.mk-trajectory-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+.mk-trajectory-table th,
+.mk-trajectory-table td {
+    padding: 9px 10px;
+    text-align: left;
+    border-bottom: 1px solid #303030;
+    word-break: break-word;
+}
+
+.mk-trajectory-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: #2a2a2a;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.mk-trajectory-table td {
+    font-size: 12px;
+    color: #e8e8e8;
+}
+
+.mk-trajectory-table tbody tr:hover {
+    background-color: #242424;
+}
+
+.mk-trajectory-table tbody tr.start-row {
+    background-color: rgba(0, 255, 0, 0.06);
+}
+
+.mk-trajectory-table tbody tr.end-row {
+    background-color: rgba(255, 68, 68, 0.08);
+}
+
+.mk-trajectory-table tbody tr.collision-row {
+    background-color: rgba(255, 68, 68, 0.12);
+}
+
+.status-badge {
+    display: inline-block;
+    min-width: 42px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.badge-safe {
+    color: #00ff00;
+    background-color: rgba(0, 255, 0, 0.12);
+    border: 1px solid rgba(0, 255, 0, 0.35);
+}
+
+.badge-collision {
+    color: #ff5555;
+    background-color: rgba(255, 68, 68, 0.14);
+    border: 1px solid rgba(255, 68, 68, 0.45);
+}
+
+.point-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.start-tag {
+    color: #00ff00;
+    background-color: rgba(0, 255, 0, 0.12);
+}
+
+.end-tag {
+    color: #ff5555;
+    background-color: rgba(255, 68, 68, 0.14);
+}
+
+.mk-trajectory-table th:nth-child(1),
+.mk-trajectory-table td:nth-child(1) {
+    width: 16%;
+}
+
+.mk-trajectory-table th:nth-child(2),
+.mk-trajectory-table td:nth-child(2),
+.mk-trajectory-table th:nth-child(3),
+.mk-trajectory-table td:nth-child(3),
+.mk-trajectory-table th:nth-child(4),
+.mk-trajectory-table td:nth-child(4) {
+    width: 14%;
+}
+
+.mk-trajectory-table th:nth-child(5),
+.mk-trajectory-table td:nth-child(5) {
+    width: 24%;
+}
+
+.mk-trajectory-table th:nth-child(6),
+.mk-trajectory-table td:nth-child(6) {
+    width: 18%;
+}
+
+        .mk-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mk-modal.active {
+            display: flex;
+        }
+
+        .mk-modal-content {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 16px;
+            width: 80%;
+            max-width: 800px;
+            height: 80%;
+            position: relative;
+        }
+
+        .mk-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .mk-modal-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .mk-modal-close {
+            width: 28px;
+            height: 28px;
+            background-color: #333;
+            border: none;
+            border-radius: 4px;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .mk-modal-map {
+            width: 100%;
+            height: calc(100% - 44px);
+            background-color: #2a2a2a;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .mk-main-content {
+                padding: 10px;
+            }
+
+            .mk-page-title {
+                font-size: 18px;
+            }
+
+            .mk-state-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 12px;
+            }
+
+            .mk-state-inspector {
+                padding: 16px;
+            }
+
+            .mk-trajectory-chart {
+                height: 150px;
+            }
+        }
+
+
+        /* ===== Simplified Trajectory Monitor UI ===== */
+
+.mk-trajectory-monitor {
+    background-color: #1b1b1b;
+    border: none;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.mk-trajectory-header {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.mk-trajectory-chart {
+    height: 280px;
+    background-color: #1f1f1f;
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+#trajectory-svg {
+    background-color: #1f1f1f;
+    border-radius: 10px;
+}
+
+/* 让图表网格线更淡 */
+#trajectory-svg line {
+    opacity: 0.22;
+}
+
+#trajectory-svg rect[stroke="#333"] {
+    stroke: transparent;
+}
+
+/* 简化下面 5 个统计卡片 */
+.mk-trajectory-summary {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.mk-trajectory-summary-card {
+    background-color: #222;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.mk-trajectory-summary-label {
+    font-size: 11px;
+    color: #8f8f8f;
+}
+
+.mk-trajectory-summary-value {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* 简化表格外框 */
+.mk-table-scroll {
+    border: none;
+    border-radius: 8px;
+    background-color: #181818;
+}
+
+/* 表头更轻 */
+.mk-trajectory-table th {
+    background-color: #202020;
+    color: #aaaaaa;
+    border-bottom: 1px solid #2b2b2b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* 表格线更淡 */
+.mk-trajectory-table td {
+    border-bottom: 1px solid #242424;
+    color: #e5e5e5;
+}
+
+/* 去掉过重的行背景 */
+.mk-trajectory-table tbody tr.start-row {
+    background-color: transparent;
+}
+
+.mk-trajectory-table tbody tr.end-row {
+    background-color: transparent;
+}
+
+.mk-trajectory-table tbody tr.collision-row {
+    background-color: rgba(255, 68, 68, 0.08);
+}
+
+/* 简化 Start / End 标签 */
+.point-tag {
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+/* 简化 Yes / No 胶囊 */
+.status-badge {
+    border: none;
+    background-color: transparent;
+    padding: 0;
+    min-width: auto;
+    font-size: 12px;
+}
+
+.badge-safe {
+    color: #00d26a;
+    background-color: transparent;
+    border: none;
+}
+
+.badge-collision {
+    color: #ff5555;
+    background-color: transparent;
+    border: none;
+}
+
+/* ===== Drone page blue tech theme, same as Login / Register / Dashboard ===== */
+
+.drone-page {
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    overflow-y: auto;
+    background:
+        linear-gradient(135deg, rgba(4, 12, 24, 0.88), rgba(5, 18, 34, 0.78)),
+        radial-gradient(circle at 18% 22%, rgba(0, 150, 255, 0.14), transparent 34%),
+        radial-gradient(circle at 78% 18%, rgba(0, 220, 180, 0.10), transparent 30%),
+        url("/assets/images/b0e5209e-aead-476c-a11c-8029ee2ab7e7.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.drone-page .mk-main-content {
+    padding: 22px 24px;
+    min-width: 0;
+    min-height: calc(100vh - 76px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    background:
+        linear-gradient(135deg, rgba(4, 12, 24, 0.78), rgba(5, 18, 34, 0.66)),
+        radial-gradient(circle at 72% 16%, rgba(0, 170, 255, 0.10), transparent 30%);
+}
+
+/* page title */
+
+.drone-page .mk-page-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+/* tabs */
+
+.drone-page .mk-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(135, 205, 255, 0.16);
+    padding-bottom: 8px;
+}
+
+.drone-page .mk-tab {
+    padding: 10px 20px;
+    border-radius: 12px 12px 0 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 650;
+    color: rgba(255, 255, 255, 0.76);
+    background:
+        linear-gradient(160deg, rgba(8, 22, 42, 0.78), rgba(5, 15, 31, 0.68));
+    border: 1px solid rgba(135, 205, 255, 0.16);
+    border-bottom: none;
+    transition: all 0.25s ease;
+}
+
+.drone-page .mk-tab:hover {
+    color: #ffffff;
+    background:
+        linear-gradient(160deg, rgba(10, 32, 58, 0.88), rgba(6, 22, 42, 0.78));
+}
+
+.drone-page .mk-tab.active {
+    color: #06111f;
+    background: linear-gradient(135deg, #00aaff, #00c8ff);
+    border-color: rgba(0, 200, 255, 0.56);
+    box-shadow:
+        0 10px 28px rgba(0, 170, 255, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* main cards */
+
+.drone-page .mk-state-inspector,
+.drone-page .mk-trajectory-monitor {
+    background:
+        linear-gradient(160deg, rgba(8, 22, 42, 0.86), rgba(5, 15, 31, 0.76)),
+        radial-gradient(circle at top left, rgba(0, 180, 255, 0.10), transparent 38%),
+        radial-gradient(circle at bottom right, rgba(0, 220, 190, 0.06), transparent 34%);
+    border: 1px solid rgba(135, 205, 255, 0.18);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+.drone-page .mk-state-header,
+.drone-page .mk-trajectory-header {
+    color: #ffffff;
+    font-weight: 750;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+/* state cards */
+
+.drone-page .mk-state-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.drone-page .mk-state-item {
+    background:
+        linear-gradient(160deg, rgba(7, 22, 42, 0.78), rgba(5, 15, 31, 0.70));
+    border: 1px solid rgba(150, 210, 255, 0.13);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.045),
+        0 10px 24px rgba(0, 0, 0, 0.10);
+}
+
+.drone-page .mk-state-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 7px;
+}
+
+.drone-page .mk-state-value {
+    font-size: 14px;
+    font-weight: 750;
+    color: #ffffff;
+}
+
+/* trajectory chart */
+
+.drone-page .mk-trajectory-chart {
+    width: 100%;
+    height: 280px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+        linear-gradient(160deg, rgba(7, 22, 42, 0.80), rgba(5, 15, 31, 0.72));
+    border: 1px solid rgba(135, 205, 255, 0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.045),
+        0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+.drone-page #trajectory-svg {
+    display: block;
+    background:
+        linear-gradient(160deg, rgba(7, 22, 42, 0.86), rgba(5, 15, 31, 0.76));
+    border-radius: 16px;
+}
+
+.drone-page #trajectory-svg rect[fill="#202020"],
+.drone-page #trajectory-svg rect[fill="#1a1a1a"] {
+    fill: rgba(7, 22, 42, 0.72);
+}
+
+.drone-page #trajectory-svg line {
+    opacity: 0.24;
+}
+
+/* trajectory summary cards */
+
+.drone-page .mk-trajectory-summary {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.drone-page .mk-trajectory-summary-card {
+    background:
+        linear-gradient(160deg, rgba(7, 22, 42, 0.76), rgba(5, 15, 31, 0.68));
+    border: 1px solid rgba(150, 210, 255, 0.13);
+    border-radius: 14px;
+    padding: 13px 14px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.045),
+        0 10px 24px rgba(0, 0, 0, 0.10);
+}
+
+.drone-page .mk-trajectory-summary-label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.52);
+    margin-bottom: 6px;
+}
+
+.drone-page .mk-trajectory-summary-value {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+/* trajectory table */
+
+.drone-page .mk-table-scroll {
+    max-height: 360px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-radius: 14px;
+    background: rgba(5, 15, 31, 0.72);
+    border: 1px solid rgba(135, 205, 255, 0.13);
+}
+
+.drone-page .mk-trajectory-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+.drone-page .mk-trajectory-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 11px 12px;
+    text-align: left;
+    background: rgba(8, 22, 42, 0.94);
+    color: rgba(255, 255, 255, 0.64);
+    border-bottom: 1px solid rgba(135, 205, 255, 0.13);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.drone-page .mk-trajectory-table td {
+    padding: 10px 12px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.86);
+    border-bottom: 1px solid rgba(135, 205, 255, 0.08);
+}
+
+.drone-page .mk-trajectory-table tbody tr:hover {
+    background-color: rgba(0, 170, 255, 0.06);
+}
+
+.drone-page .mk-trajectory-table tbody tr.start-row {
+    background-color: rgba(0, 220, 100, 0.05);
+}
+
+.drone-page .mk-trajectory-table tbody tr.end-row {
+    background-color: rgba(255, 68, 68, 0.06);
+}
+
+.drone-page .mk-trajectory-table tbody tr.collision-row {
+    background-color: rgba(255, 68, 68, 0.10);
+}
+
+/* badges */
+
+.drone-page .status-badge {
+    display: inline-block;
+    min-width: 42px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    background: transparent;
+    border: none;
+}
+
+.drone-page .badge-safe {
+    color: #00dc64;
+}
+
+.drone-page .badge-collision {
+    color: #ff5555;
+}
+
+.drone-page .point-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.drone-page .start-tag {
+    color: #00dc64;
+    background-color: rgba(0, 220, 100, 0.12);
+}
+
+.drone-page .end-tag {
+    color: #ff5555;
+    background-color: rgba(255, 68, 68, 0.14);
+}

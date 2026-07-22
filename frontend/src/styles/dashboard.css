@@ -1,0 +1,673 @@
+/* =========================
+   Dashboard Page
+   React static UI version
+========================= */
+
+.dashboard-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212;
+  color: #ffffff;
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+/* Main Grid */
+
+.dashboard-page .mk-main-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(210px, 0.55fr) minmax(330px, 0.9fr);
+  grid-template-rows: minmax(640px, auto) 220px;
+  gap: 15px;
+  padding: 15px;
+  background-color: #121212;
+  min-height: 100%;
+  align-items: start;
+  overflow-x: hidden;
+}
+
+/* =========================
+   Simulation View
+========================= */
+
+.dashboard-page .mk-simulation-view {
+  grid-row: 1;
+  grid-column: 1 / 3;
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  min-height: 640px;
+  height: 100%;
+  align-self: stretch;
+}
+
+.dashboard-page .mk-simulation-header {
+  padding: 10px 15px;
+  background-color: #2a2a2a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-page .mk-simulation-title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.dashboard-page .mk-simulation-controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dashboard-page .mk-scenario-select {
+  background-color: #2a2a2a;
+  color: #ffffff;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-right: 8px;
+  outline: none;
+  font-size: 12px;
+}
+
+/* Dashboard zoom icons.
+   Scoped to dashboard-page to avoid affecting layout topbar icons. */
+.dashboard-page .mk-top-icon {
+  width: 28px;
+  height: 28px;
+  background-color: #333;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid #444;
+  color: #ffffff;
+}
+
+.dashboard-page .mk-top-icon:hover {
+  background-color: #444;
+}
+
+.dashboard-page .mk-map-container {
+  width: 100%;
+  height: calc(100% - 48px);
+  min-height: 592px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-page .mk-map-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 0.3s ease;
+  transform-origin: center center;
+  display: block;
+}
+
+.dashboard-page .mk-map-controls {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dashboard-page .mk-control-btn {
+  padding: 8px 16px;
+  background-color: #333;
+  border: 1px solid #555;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.2s;
+  color: #ffffff;
+}
+
+.dashboard-page .mk-control-btn:hover {
+  background-color: #444;
+}
+
+.dashboard-page .mk-control-btn.primary {
+  background-color: #00aaff;
+  border-color: #00aaff;
+  color: #121212;
+  font-weight: 500;
+}
+
+.dashboard-page .mk-control-btn.primary:hover {
+  background-color: #0099dd;
+}
+
+.dashboard-page .mk-control-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* =========================
+   Telemetry Panel
+========================= */
+
+.dashboard-page .mk-drone-telemetry {
+  grid-row: 1;
+  grid-column: 3;
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 640px;
+  height: 100%;
+  align-self: stretch;
+}
+
+.dashboard-page .mk-telemetry-header {
+  font-weight: 700;
+  margin-bottom: 2px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.dashboard-page .mk-telemetry-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid #333;
+  line-height: 1.35;
+}
+
+.dashboard-page .mk-telemetry-label {
+  color: #aaa;
+  flex: 1;
+  font-size: 12px;
+}
+
+.dashboard-page .mk-telemetry-value {
+  font-weight: 500;
+  text-align: right;
+  flex: 1;
+  font-size: 12px;
+}
+
+.dashboard-page .mk-telemetry-value.safe {
+  color: #00ff00;
+}
+
+.dashboard-page .mk-telemetry-value.danger {
+  color: #ff4444;
+}
+
+/* =========================
+   Mini Map
+========================= */
+
+.dashboard-page .mk-mini-map {
+  margin-top: 4px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #2a2a2a;
+  padding: 8px;
+}
+
+.dashboard-page .mk-mini-map img {
+  width: 100%;
+  max-height: 165px;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+}
+
+/* =========================
+   Episode Summary
+========================= */
+
+.dashboard-page .mk-training-progress {
+  grid-row: 2;
+  grid-column: 1;
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 220px;
+  height: 220px;
+  overflow: hidden;
+}
+
+.dashboard-page .mk-progress-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+
+.dashboard-page .mk-progress-title {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.2;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.dashboard-page .mk-progress-stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 10px;
+  align-items: start;
+  justify-content: end;
+}
+
+.dashboard-page .mk-progress-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 54px;
+}
+
+.dashboard-page .mk-progress-stat-label {
+  font-size: 9px;
+  color: #aaa;
+  margin-bottom: 3px;
+  white-space: nowrap;
+}
+
+.dashboard-page .mk-progress-stat-value {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.dashboard-page .mk-chart {
+  width: 100%;
+  height: 140px;
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-page .mk-chart canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* =========================
+   Event Log
+========================= */
+
+.dashboard-page .mk-dashboard-event-card {
+  grid-row: 2;
+  grid-column: 2;
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 220px;
+  height: 220px;
+  overflow: hidden;
+}
+
+.dashboard-page .mk-dashboard-event-log-box {
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  padding: 12px;
+  height: 166px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-size: 12px;
+  line-height: 1.45;
+  word-break: normal;
+}
+
+.dashboard-page .mk-dashboard-event-log-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dashboard-page .mk-dashboard-event-log-box::-webkit-scrollbar-track {
+  background: #222;
+}
+
+.dashboard-page .mk-dashboard-event-log-box::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 999px;
+}
+
+/* =========================
+   Action Output
+========================= */
+
+.dashboard-page .mk-performance-metrics {
+  grid-row: 2;
+  grid-column: 3;
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 220px;
+  height: 220px;
+  overflow: hidden;
+}
+
+.dashboard-page .mk-metrics-header {
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.dashboard-page .mk-action-output-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-page .mk-action-timestep-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #2a2a2a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.dashboard-page .mk-action-timestep-label {
+  font-size: 10px;
+  color: #aaa;
+  white-space: nowrap;
+}
+
+.dashboard-page .mk-action-timestep-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffff00;
+}
+
+.dashboard-page .mk-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.dashboard-page .mk-metric-card {
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  padding: 8px;
+  text-align: center;
+  min-height: 66px;
+}
+
+.dashboard-page .mk-metric-label {
+  font-size: 10px;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.dashboard-page .mk-metric-value {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.dashboard-page .mk-metric-value.medium {
+  color: #ffff00;
+}
+
+.dashboard-page .mk-metric-value.high {
+  color: #00ff00;
+}
+
+.dashboard-page .mk-metric-value.low {
+  color: #ff4444;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 980px) {
+  .dashboard-page .mk-main-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto;
+  }
+
+  .dashboard-page .mk-simulation-view,
+  .dashboard-page .mk-drone-telemetry,
+  .dashboard-page .mk-training-progress,
+  .dashboard-page .mk-dashboard-event-card,
+  .dashboard-page .mk-performance-metrics {
+    grid-column: 1;
+  }
+
+  .dashboard-page .mk-simulation-view {
+    grid-row: 1;
+    min-height: 450px;
+  }
+
+  .dashboard-page .mk-map-container {
+    min-height: 402px;
+  }
+
+  .dashboard-page .mk-drone-telemetry {
+    grid-row: 2;
+    min-height: auto;
+  }
+
+  .dashboard-page .mk-training-progress {
+    grid-row: 3;
+  }
+
+  .dashboard-page .mk-dashboard-event-card {
+    grid-row: 4;
+  }
+
+  .dashboard-page .mk-performance-metrics {
+    grid-row: 5;
+  }
+
+  .dashboard-page .mk-action-output-header {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-page .mk-progress-header {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-page .mk-progress-stats {
+    justify-content: start;
+  }
+}
+
+/* =========================
+   Dashboard background upgrade
+   Match Login / Register visual style
+========================= */
+
+.dashboard-page {
+  background-color: #06111f;
+  background-image:
+    linear-gradient(135deg, rgba(4, 12, 24, 0.82), rgba(5, 18, 34, 0.72)),
+    radial-gradient(circle at 18% 22%, rgba(0, 150, 255, 0.12), transparent 34%),
+    radial-gradient(circle at 78% 18%, rgba(0, 220, 180, 0.08), transparent 30%),
+    url("/assets/images/b0e5209e-aead-476c-a11c-8029ee2ab7e7.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.dashboard-page .mk-main-content {
+  background:
+    linear-gradient(135deg, rgba(4, 12, 24, 0.72), rgba(5, 18, 34, 0.56)),
+    radial-gradient(circle at 24% 16%, rgba(0, 150, 255, 0.10), transparent 34%),
+    radial-gradient(circle at 82% 80%, rgba(0, 220, 180, 0.08), transparent 32%);
+  min-height: 100%;
+}
+
+/* Panel glass style */
+.dashboard-page .mk-simulation-view,
+.dashboard-page .mk-drone-telemetry,
+.dashboard-page .mk-training-progress,
+.dashboard-page .mk-dashboard-event-card,
+.dashboard-page .mk-performance-metrics {
+  background:
+    linear-gradient(160deg, rgba(8, 22, 42, 0.86), rgba(5, 15, 31, 0.76)),
+    radial-gradient(circle at top left, rgba(0, 180, 255, 0.10), transparent 38%);
+  border: 1px solid rgba(135, 205, 255, 0.16);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+.dashboard-page .mk-simulation-header {
+  background:
+    linear-gradient(135deg, rgba(8, 22, 42, 0.88), rgba(5, 15, 31, 0.76));
+  border-bottom: 1px solid rgba(135, 205, 255, 0.14);
+}
+
+.dashboard-page .mk-scenario-select,
+.dashboard-page .mk-chart,
+.dashboard-page .mk-dashboard-event-log-box,
+.dashboard-page .mk-action-timestep-inline,
+.dashboard-page .mk-metric-card,
+.dashboard-page .mk-mini-map {
+  background: rgba(7, 22, 42, 0.62);
+  border: 1px solid rgba(150, 210, 255, 0.13);
+}
+
+.dashboard-page .mk-control-btn {
+  background: rgba(7, 22, 42, 0.72);
+  border: 1px solid rgba(150, 210, 255, 0.16);
+}
+
+.dashboard-page .mk-control-btn:hover {
+  background: rgba(12, 34, 62, 0.82);
+}
+
+.dashboard-page .mk-control-btn.primary {
+  background: #00aaff;
+  border-color: #00aaff;
+  color: #06111f;
+}
+
+/* =========================
+   Dashboard zoom buttons
+   Match scenario select style
+========================= */
+
+.dashboard-page .mk-simulation-controls .mk-top-icon {
+  width: 42px;
+  height: 42px;
+
+  background: rgba(7, 22, 42, 0.62);
+  border: 1px solid rgba(150, 210, 255, 0.13);
+  border-radius: 8px;
+
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 18px rgba(0, 0, 0, 0.18);
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.1s ease;
+}
+
+.dashboard-page .mk-simulation-controls .mk-top-icon:hover {
+  background: rgba(12, 34, 62, 0.82);
+  border-color: rgba(0, 170, 255, 0.38);
+  box-shadow:
+    0 0 0 2px rgba(0, 170, 255, 0.12),
+    0 10px 24px rgba(0, 140, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dashboard-page .mk-simulation-controls .mk-top-icon:active {
+  transform: scale(0.96);
+}
+
+/* =========================
+   Dashboard Episode Summary layout fix
+   Prevent title and stats overlap
+========================= */
+
+.dashboard-page .mk-progress-header {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+  align-items: start !important;
+}
+
+.dashboard-page .mk-progress-title {
+  white-space: nowrap !important;
+  overflow: visible !important;
+  font-size: 18px !important;
+  line-height: 1.2 !important;
+}
+
+.dashboard-page .mk-progress-stats {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  justify-content: stretch !important;
+  align-items: start !important;
+  width: 100% !important;
+}
+
+.dashboard-page .mk-progress-stat {
+  min-width: 0 !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.dashboard-page .mk-progress-stat-label {
+  font-size: 9px !important;
+  white-space: nowrap !important;
+}
+
+.dashboard-page .mk-progress-stat-value {
+  font-size: 15px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Dashboard: page vertical scrollbar */
+
+.dashboard-page {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 170, 255, 0.78) rgba(7, 22, 42, 0.38);
+}
+
+.dashboard-page::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard-page::-webkit-scrollbar-track {
+  background: rgba(7, 22, 42, 0.38);
+  border-radius: 999px;
+}
+
+.dashboard-page::-webkit-scrollbar-thumb {
+  background: rgba(0, 170, 255, 0.78);
+  border-radius: 999px;
+}
+
+.dashboard-page::-webkit-scrollbar-thumb:hover {
+  background: #00aaff;
+}

@@ -1,0 +1,445 @@
+.evaluation-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #06111f;
+  background-image:
+    linear-gradient(135deg, rgba(4, 12, 24, 0.82), rgba(5, 18, 34, 0.72)),
+    radial-gradient(circle at 18% 22%, rgba(0, 150, 255, 0.12), transparent 34%),
+    radial-gradient(circle at 78% 18%, rgba(0, 220, 180, 0.08), transparent 30%),
+    url("/assets/images/b0e5209e-aead-476c-a11c-8029ee2ab7e7.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.evaluation-page .mk-main-content {
+  height: calc(100vh - 60px);
+  padding: 14px 16px;
+  overflow: hidden;
+  min-width: 0;
+
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-rows: 155px 285px minmax(210px, 1fr);
+  grid-template-areas:
+    "chart metrics"
+    "chart table"
+    "replay run";
+  gap: 14px;
+
+  background:
+    linear-gradient(135deg, rgba(4, 12, 24, 0.72), rgba(5, 18, 34, 0.56)),
+    radial-gradient(circle at 24% 16%, rgba(0, 150, 255, 0.10), transparent 34%),
+    radial-gradient(circle at 82% 80%, rgba(0, 220, 180, 0.08), transparent 32%);
+}
+
+.evaluation-page .mk-page-header {
+  display: none;
+}
+
+.evaluation-page .mk-page-title {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.evaluation-page .mk-page-subtitle {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.evaluation-page .mk-chart-section,
+.evaluation-page .mk-comparison-table,
+.evaluation-page .mk-replay-section,
+.evaluation-page .mk-run-comparison,
+.evaluation-page .mk-metric-card {
+  background:
+    linear-gradient(160deg, rgba(8, 22, 42, 0.86), rgba(5, 15, 31, 0.76)),
+    radial-gradient(circle at top left, rgba(0, 180, 255, 0.10), transparent 38%);
+  border: 1px solid rgba(135, 205, 255, 0.16);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+.evaluation-page .mk-metrics-grid {
+  grid-area: metrics;
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 0;
+  min-height: 0;
+}
+
+.evaluation-page .mk-metric-card {
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+
+  min-height: 0;
+  overflow: hidden;
+}
+
+.evaluation-page .mk-metric-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 0;
+  line-height: 1.1;
+}
+
+.evaluation-page .mk-metric-value {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 800;
+  margin-bottom: 0;
+  letter-spacing: 0.5px;
+}
+
+.evaluation-page .mk-metric-value.high {
+  color: #00ff00;
+}
+
+.evaluation-page .mk-metric-value.medium {
+  color: #ffff00;
+}
+
+.evaluation-page .mk-metric-value.low {
+  color: #ff4444;
+}
+
+.evaluation-page .mk-metric-change {
+  font-size: 11px;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.58);
+  margin-top: 1px;
+}
+
+.evaluation-page .mk-metrics-grid .mk-metric-card:nth-child(1) .mk-metric-value {
+  color: #00cc66 !important;
+}
+
+.evaluation-page .mk-metrics-grid .mk-metric-card:nth-child(2) .mk-metric-value {
+  color: #ff4444 !important;
+}
+
+.evaluation-page .mk-metrics-grid .mk-metric-card:nth-child(3) .mk-metric-value {
+  color: #00aaff !important;
+}
+
+.evaluation-page .mk-metrics-grid .mk-metric-card:nth-child(4) .mk-metric-value {
+  color: #e6d400 !important;
+}
+
+.evaluation-page .mk-chart-section {
+  grid-area: chart;
+  margin-bottom: 0;
+  padding: 12px;
+  border-radius: 8px;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.evaluation-page .mk-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.evaluation-page .mk-section-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.evaluation-page .mk-form-input {
+  font-size: 13px;
+  padding: 6px 10px !important;
+  background: rgba(7, 22, 42, 0.62);
+  border: 1px solid rgba(150, 210, 255, 0.13);
+  color: #ffffff;
+  border-radius: 4px;
+  outline: none;
+}
+
+.evaluation-page .mk-form-input:focus {
+  border-color: #00aaff;
+}
+
+.evaluation-page .mk-chart-container {
+  position: relative;
+
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  background:
+    linear-gradient(135deg, rgba(4, 12, 24, 0.78), rgba(5, 18, 34, 0.64)),
+    radial-gradient(circle at 18% 22%, rgba(0, 150, 255, 0.10), transparent 34%),
+    radial-gradient(circle at 78% 18%, rgba(0, 220, 180, 0.06), transparent 30%);
+  border: 1px solid rgba(150, 210, 255, 0.13);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px rgba(90, 110, 130, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.evaluation-page .mk-chart-overlay-controls {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 10;
+}
+
+.evaluation-page .mk-chart-overlay-controls .mk-form-input {
+  width: 170px;
+  margin: 0;
+}
+
+.evaluation-page .mk-tech-chart {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.evaluation-page .mk-comparison-table {
+  grid-area: table;
+  margin-bottom: 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.evaluation-page .mk-comparison-table .mk-section-header {
+  margin-bottom: 10px;
+}
+
+.evaluation-page .mk-table {
+  table-layout: fixed;
+  width: 100%;
+  font-size: 13px;
+  border-collapse: collapse;
+}
+
+.evaluation-page .mk-table th,
+.evaluation-page .mk-table td {
+  padding: 8px 9px;
+  border-bottom: 1px solid rgba(135, 205, 255, 0.12);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.evaluation-page .mk-table th {
+  background:
+    linear-gradient(135deg, rgba(8, 22, 42, 0.88), rgba(5, 15, 31, 0.76));
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.evaluation-page .mk-table tbody tr {
+  height: 34px;
+}
+
+.evaluation-page .mk-table tr:hover {
+  background: rgba(12, 34, 62, 0.72);
+}
+
+.evaluation-page .mk-replay-section {
+  grid-area: replay;
+  margin-bottom: 0;
+  padding: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.evaluation-page .mk-replay-section .mk-section-header {
+  margin-bottom: 10px;
+}
+
+.evaluation-page .mk-replay-section .mk-section-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.evaluation-page .mk-thumbnail-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.evaluation-page .mk-thumbnail-card {
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg, rgba(4, 12, 24, 0.78), rgba(5, 18, 34, 0.64)),
+    radial-gradient(circle at 18% 22%, rgba(0, 150, 255, 0.10), transparent 34%),
+    radial-gradient(circle at 78% 18%, rgba(0, 220, 180, 0.06), transparent 30%);
+  border: 1px solid rgba(150, 210, 255, 0.13);
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 10px 24px rgba(0, 0, 0, 0.20);
+}
+
+.evaluation-page .mk-thumbnail-image {
+  height: 95px;
+  background:
+    linear-gradient(135deg, rgba(4, 12, 24, 0.82), rgba(5, 18, 34, 0.70)),
+    radial-gradient(circle at 20% 24%, rgba(0, 150, 255, 0.12), transparent 36%),
+    radial-gradient(circle at 78% 16%, rgba(0, 220, 180, 0.07), transparent 28%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.evaluation-page .mk-thumbnail-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.evaluation-page .mk-thumbnail-info {
+  padding: 9px;
+}
+
+.evaluation-page .mk-thumbnail-title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.evaluation-page .mk-thumbnail-meta {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.evaluation-page .mk-run-comparison {
+  grid-area: run;
+  margin-bottom: 0;
+  padding: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.evaluation-page .mk-run-comparison .mk-section-header {
+  margin-bottom: 10px;
+}
+
+.evaluation-page .mk-run-comparison .mk-section-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.evaluation-page .mk-run-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.evaluation-page .mk-run-card {
+  background: rgba(7, 22, 42, 0.62);
+  border: 1px solid rgba(150, 210, 255, 0.13);
+  border-radius: 6px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.evaluation-page .mk-run-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.evaluation-page .mk-run-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.evaluation-page .mk-run-status {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+.evaluation-page .mk-run-status.success {
+  background-color: rgba(0, 255, 0, 0.2);
+  color: #00ff00;
+}
+
+.evaluation-page .mk-run-status.medium {
+  background-color: rgba(255, 255, 0, 0.2);
+  color: #ffff00;
+}
+
+.evaluation-page .mk-run-status.failure {
+  background-color: rgba(255, 0, 0, 0.2);
+  color: #ff4444;
+}
+
+.evaluation-page .mk-run-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.evaluation-page .mk-run-metric {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.evaluation-page .mk-run-metric-label {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.evaluation-page .mk-run-metric-value {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 1200px) {
+  .evaluation-page .mk-main-content {
+    grid-template-columns: 1.08fr 0.92fr;
+    grid-template-rows: 155px 285px minmax(210px, 1fr);
+    grid-template-areas:
+      "chart metrics"
+      "chart table"
+      "replay run";
+  }
+
+  .evaluation-page .mk-metrics-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .evaluation-page .mk-run-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}

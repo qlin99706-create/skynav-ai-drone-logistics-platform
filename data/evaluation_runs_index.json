@@ -1,0 +1,49 @@
+{
+    "type": "evaluation.runs.index",
+    "benchmark_version": "bench_v1",
+    "default_run_id": "RUN-20260523-0237",
+    "runs": [
+        {
+            "run_id": "RUN-20260523-0237",
+            "model_version": "ppo_v1",
+            "evaluation_file": "data/evaluation/evaluation_result_RUN-20260523-0237_bench_v1.json",
+            "robustness_file": "data/robustness/robustness_results_RUN-20260523-0237_bench_v1.json",
+            "failure_case_file": "data/failure_cases/failure_case_report_RUN-20260523-0237_bench_v1.json"
+        },
+        {
+            "run_id": "RUN-20260523-1412",
+            "model_version": "ppo_v1",
+            "evaluation_file": "data/evaluation/evaluation_result_RUN-20260523-1412_bench_v1.json",
+            "robustness_file": "data/robustness/robustness_results_RUN-20260523-1412_bench_v1.json",
+            "failure_case_file": "data/failure_cases/failure_case_report_RUN-20260523-1412_bench_v1.json"
+        },
+        {
+            "run_id": "RUN-20260523-2234",
+            "model_version": "ppo_v1",
+            "evaluation_file": "data/evaluation/evaluation_result_RUN-20260523-2234_bench_v1.json",
+            "robustness_file": "data/robustness/robustness_results_RUN-20260523-2234_bench_v1.json",
+            "failure_case_file": "data/failure_cases/failure_case_report_RUN-20260523-2234_bench_v1.json"
+        },
+        {
+            "run_id": "RUN-20260524-0707",
+            "model_version": "ppo_v1",
+            "evaluation_file": "data/evaluation/evaluation_result_RUN-20260524-0707_bench_v1.json",
+            "robustness_file": "data/robustness/robustness_results_RUN-20260524-0707_bench_v1.json",
+            "failure_case_file": "data/failure_cases/failure_case_report_RUN-20260524-0707_bench_v1.json"
+        },
+        {
+            "run_id": "RUN-20260525-0213",
+            "model_version": "ppo_v1",
+            "evaluation_file": "data/evaluation/evaluation_result_RUN-20260525-0213_bench_v1.json",
+            "robustness_file": "data/robustness/robustness_results_RUN-20260525-0213_bench_v1.json",
+            "failure_case_file": "data/failure_cases/failure_case_report_RUN-20260525-0213_bench_v1.json"
+        },
+        {
+            "run_id": "RUN-20260626-0332",
+            "model_version": "ppo_v1",
+            "evaluation_file": "data/evaluation/evaluation_result_RUN-20260626-0332_bench_v1.json",
+            "robustness_file": "data/robustness/robustness_results_RUN-20260626-0332_bench_v1.json",
+            "failure_case_file": "data/failure_cases/failure_case_report_RUN-20260626-0332_bench_v1.json"
+        }
+    ]
+}

@@ -1,0 +1,738 @@
+{
+    "type": "trajectory.history",
+    "run_id": "REF-T1-001",
+    "scenario_id": "SCN-OPEN-TS-001",
+    "episode_id": "EP-T1-REF-001",
+    "trajectory": [
+        {
+            "timestep": 0,
+            "position": {
+                "x": 9.162223477687803e-07,
+                "y": -0.0024144425988197327,
+                "z": -5.298299312591553
+            },
+            "nearest_obstacle_distance": 40.0,
+            "collision": false
+        },
+        {
+            "timestep": 1,
+            "position": {
+                "x": 0.007280843798071146,
+                "y": -0.002762291580438614,
+                "z": -5.298956871032715
+            },
+            "nearest_obstacle_distance": 39.8901481628418,
+            "collision": false
+        },
+        {
+            "timestep": 2,
+            "position": {
+                "x": 0.050502531230449677,
+                "y": -0.00330700958147645,
+                "z": -5.327516555786133
+            },
+            "nearest_obstacle_distance": 40.0,
+            "collision": false
+        },
+        {
+            "timestep": 3,
+            "position": {
+                "x": 0.15626762807369232,
+                "y": -0.004034044686704874,
+                "z": -5.393352508544922
+            },
+            "nearest_obstacle_distance": 39.916297912597656,
+            "collision": false
+        },
+        {
+            "timestep": 4,
+            "position": {
+                "x": 0.32980501651763916,
+                "y": -0.004902868065983057,
+                "z": -5.450921058654785
+            },
+            "nearest_obstacle_distance": 39.9842529296875,
+            "collision": false
+        },
+        {
+            "timestep": 5,
+            "position": {
+                "x": 0.5573586821556091,
+                "y": -0.005843730177730322,
+                "z": -5.497379302978516
+            },
+            "nearest_obstacle_distance": 39.777767181396484,
+            "collision": false
+        },
+        {
+            "timestep": 6,
+            "position": {
+                "x": 0.8606534004211426,
+                "y": -0.006923428270965815,
+                "z": -5.54514741897583
+            },
+            "nearest_obstacle_distance": 39.91774368286133,
+            "collision": false
+        },
+        {
+            "timestep": 7,
+            "position": {
+                "x": 1.193204402923584,
+                "y": -0.007995663210749626,
+                "z": -5.577205657958984
+            },
+            "nearest_obstacle_distance": 5.970005512237549,
+            "collision": false
+        },
+        {
+            "timestep": 8,
+            "position": {
+                "x": 1.573217749595642,
+                "y": -0.009129217825829983,
+                "z": -5.6133832931518555
+            },
+            "nearest_obstacle_distance": 5.75381326675415,
+            "collision": false
+        },
+        {
+            "timestep": 9,
+            "position": {
+                "x": 2.0126216411590576,
+                "y": -0.010370663367211819,
+                "z": -5.651308536529541
+            },
+            "nearest_obstacle_distance": 5.4072585105896,
+            "collision": false
+        },
+        {
+            "timestep": 10,
+            "position": {
+                "x": 2.448035955429077,
+                "y": -0.011567189358174801,
+                "z": -5.680596351623535
+            },
+            "nearest_obstacle_distance": 5.800807952880859,
+            "collision": false
+        },
+        {
+            "timestep": 11,
+            "position": {
+                "x": 2.903132438659668,
+                "y": -0.012786445207893848,
+                "z": -5.7125349044799805
+            },
+            "nearest_obstacle_distance": 6.075734615325928,
+            "collision": false
+        },
+        {
+            "timestep": 12,
+            "position": {
+                "x": 3.376272678375244,
+                "y": -0.014026017859578133,
+                "z": -5.744760036468506
+            },
+            "nearest_obstacle_distance": 5.722827434539795,
+            "collision": false
+        },
+        {
+            "timestep": 13,
+            "position": {
+                "x": 3.8518176078796387,
+                "y": -0.015255307778716087,
+                "z": -5.772134304046631
+            },
+            "nearest_obstacle_distance": 6.092156887054443,
+            "collision": false
+        },
+        {
+            "timestep": 14,
+            "position": {
+                "x": 4.309262752532959,
+                "y": -0.016424458473920822,
+                "z": -5.798966884613037
+            },
+            "nearest_obstacle_distance": 40.0,
+            "collision": false
+        },
+        {
+            "timestep": 15,
+            "position": {
+                "x": 4.7669758796691895,
+                "y": -0.017579808831214905,
+                "z": -5.825812339782715
+            },
+            "nearest_obstacle_distance": 39.914794921875,
+            "collision": false
+        },
+        {
+            "timestep": 16,
+            "position": {
+                "x": 5.238559246063232,
+                "y": -0.018747812137007713,
+                "z": -5.860978126525879
+            },
+            "nearest_obstacle_distance": 40.0,
+            "collision": false
+        },
+        {
+            "timestep": 17,
+            "position": {
+                "x": 5.75357723236084,
+                "y": -0.020009441301226616,
+                "z": -5.897741794586182
+            },
+            "nearest_obstacle_distance": 5.067584037780762,
+            "collision": false
+        },
+        {
+            "timestep": 18,
+            "position": {
+                "x": 6.245588779449463,
+                "y": -0.02121233381330967,
+                "z": -5.927890777587891
+            },
+            "nearest_obstacle_distance": 5.4316816329956055,
+            "collision": false
+        },
+        {
+            "timestep": 19,
+            "position": {
+                "x": 6.73120641708374,
+                "y": -0.022399984300136566,
+                "z": -5.955438613891602
+            },
+            "nearest_obstacle_distance": 4.921370983123779,
+            "collision": false
+        },
+        {
+            "timestep": 20,
+            "position": {
+                "x": 7.249556064605713,
+                "y": -0.02366354875266552,
+                "z": -5.985036373138428
+            },
+            "nearest_obstacle_distance": 5.020540237426758,
+            "collision": false
+        },
+        {
+            "timestep": 21,
+            "position": {
+                "x": 7.754150867462158,
+                "y": -0.024900805205106735,
+                "z": -6.006735801696777
+            },
+            "nearest_obstacle_distance": 5.069194793701172,
+            "collision": false
+        },
+        {
+            "timestep": 22,
+            "position": {
+                "x": 8.283495903015137,
+                "y": -0.026211583986878395,
+                "z": -6.029603481292725
+            },
+            "nearest_obstacle_distance": 5.270615100860596,
+            "collision": false
+        },
+        {
+            "timestep": 23,
+            "position": {
+                "x": 8.74516773223877,
+                "y": -0.027370262891054153,
+                "z": -6.047720909118652
+            },
+            "nearest_obstacle_distance": 40.0,
+            "collision": false
+        },
+        {
+            "timestep": 24,
+            "position": {
+                "x": 9.247958183288574,
+                "y": -0.028632670640945435,
+                "z": -6.0767998695373535
+            },
+            "nearest_obstacle_distance": 39.991737365722656,
+            "collision": false
+        },
+        {
+            "timestep": 25,
+            "position": {
+                "x": 9.735261917114258,
+                "y": -0.029856933280825615,
+                "z": -6.102818012237549
+            },
+            "nearest_obstacle_distance": 6.228363513946533,
+            "collision": false
+        },
+        {
+            "timestep": 26,
+            "position": {
+                "x": 10.230335235595703,
+                "y": -0.031104298308491707,
+                "z": -6.117791175842285
+            },
+            "nearest_obstacle_distance": 5.6335039138793945,
+            "collision": false
+        },
+        {
+            "timestep": 27,
+            "position": {
+                "x": 10.702632904052734,
+                "y": -0.03229339420795441,
+                "z": -6.126302719116211
+            },
+            "nearest_obstacle_distance": 6.279965400695801,
+            "collision": false
+        },
+        {
+            "timestep": 28,
+            "position": {
+                "x": 11.207803726196289,
+                "y": -0.03355905041098595,
+                "z": -6.1356425285339355
+            },
+            "nearest_obstacle_distance": 6.0272135734558105,
+            "collision": false
+        },
+        {
+            "timestep": 29,
+            "position": {
+                "x": 11.719405174255371,
+                "y": -0.03484475985169411,
+                "z": -6.135555744171143
+            },
+            "nearest_obstacle_distance": 6.377735137939453,
+            "collision": false
+        },
+        {
+            "timestep": 30,
+            "position": {
+                "x": 12.198653221130371,
+                "y": -0.03604969009757042,
+                "z": -6.137180805206299
+            },
+            "nearest_obstacle_distance": 6.318889141082764,
+            "collision": false
+        },
+        {
+            "timestep": 31,
+            "position": {
+                "x": 12.691375732421875,
+                "y": -0.03728356957435608,
+                "z": -6.144070148468018
+            },
+            "nearest_obstacle_distance": 5.538105487823486,
+            "collision": false
+        },
+        {
+            "timestep": 32,
+            "position": {
+                "x": 13.197218894958496,
+                "y": -0.0385558046400547,
+                "z": -6.142775058746338
+            },
+            "nearest_obstacle_distance": 6.048674583435059,
+            "collision": false
+        },
+        {
+            "timestep": 33,
+            "position": {
+                "x": 13.70047378540039,
+                "y": -0.03982635587453842,
+                "z": -6.142958164215088
+            },
+            "nearest_obstacle_distance": 6.111145973205566,
+            "collision": false
+        },
+        {
+            "timestep": 34,
+            "position": {
+                "x": 14.201760292053223,
+                "y": -0.04109618067741394,
+                "z": -6.147897243499756
+            },
+            "nearest_obstacle_distance": 5.765388488769531,
+            "collision": false
+        },
+        {
+            "timestep": 35,
+            "position": {
+                "x": 14.68437671661377,
+                "y": -0.04232485219836235,
+                "z": -6.146853923797607
+            },
+            "nearest_obstacle_distance": 6.1310625076293945,
+            "collision": false
+        },
+        {
+            "timestep": 36,
+            "position": {
+                "x": 15.150017738342285,
+                "y": -0.04350689426064491,
+                "z": -6.147971153259277
+            },
+            "nearest_obstacle_distance": 5.968234062194824,
+            "collision": false
+        },
+        {
+            "timestep": 37,
+            "position": {
+                "x": 15.644230842590332,
+                "y": -0.044756222516298294,
+                "z": -6.146508693695068
+            },
+            "nearest_obstacle_distance": 8.392963409423828,
+            "collision": false
+        },
+        {
+            "timestep": 38,
+            "position": {
+                "x": 16.136110305786133,
+                "y": -0.045993708074092865,
+                "z": -6.145730972290039
+            },
+            "nearest_obstacle_distance": 39.85683822631836,
+            "collision": false
+        },
+        {
+            "timestep": 39,
+            "position": {
+                "x": 16.615764617919922,
+                "y": -0.0471980981528759,
+                "z": -6.1490936279296875
+            },
+            "nearest_obstacle_distance": 39.67549514770508,
+            "collision": false
+        },
+        {
+            "timestep": 40,
+            "position": {
+                "x": 17.07776641845703,
+                "y": -0.04834993928670883,
+                "z": -6.160582065582275
+            },
+            "nearest_obstacle_distance": 39.78849411010742,
+            "collision": false
+        },
+        {
+            "timestep": 41,
+            "position": {
+                "x": 17.556644439697266,
+                "y": -0.049539174884557724,
+                "z": -6.170214653015137
+            },
+            "nearest_obstacle_distance": 39.70026779174805,
+            "collision": false
+        },
+        {
+            "timestep": 42,
+            "position": {
+                "x": 18.0079402923584,
+                "y": -0.050655607134103775,
+                "z": -6.17394495010376
+            },
+            "nearest_obstacle_distance": 40.0,
+            "collision": false
+        },
+        {
+            "timestep": 43,
+            "position": {
+                "x": 18.494426727294922,
+                "y": -0.05185263603925705,
+                "z": -6.174605846405029
+            },
+            "nearest_obstacle_distance": 39.79985809326172,
+            "collision": false
+        },
+        {
+            "timestep": 44,
+            "position": {
+                "x": 18.9893798828125,
+                "y": -0.05307057499885559,
+                "z": -6.164616107940674
+            },
+            "nearest_obstacle_distance": 39.81807327270508,
+            "collision": false
+        },
+        {
+            "timestep": 45,
+            "position": {
+                "x": 19.498594284057617,
+                "y": -0.05431410297751427,
+                "z": -6.160439491271973
+            },
+            "nearest_obstacle_distance": 9.57123851776123,
+            "collision": false
+        },
+        {
+            "timestep": 46,
+            "position": {
+                "x": 20.000961303710938,
+                "y": -0.05553903430700302,
+                "z": -6.161829471588135
+            },
+            "nearest_obstacle_distance": 5.233449459075928,
+            "collision": false
+        },
+        {
+            "timestep": 47,
+            "position": {
+                "x": 20.51410675048828,
+                "y": -0.05679192766547203,
+                "z": -6.167321681976318
+            },
+            "nearest_obstacle_distance": 5.362678527832031,
+            "collision": false
+        },
+        {
+            "timestep": 48,
+            "position": {
+                "x": 21.011032104492188,
+                "y": -0.05801498144865036,
+                "z": -6.173426628112793
+            },
+            "nearest_obstacle_distance": 5.536688804626465,
+            "collision": false
+        },
+        {
+            "timestep": 49,
+            "position": {
+                "x": 21.524646759033203,
+                "y": -0.05928337946534157,
+                "z": -6.1829376220703125
+            },
+            "nearest_obstacle_distance": 5.445964336395264,
+            "collision": false
+        },
+        {
+            "timestep": 50,
+            "position": {
+                "x": 22.03035545349121,
+                "y": -0.06054581329226494,
+                "z": -6.183465480804443
+            },
+            "nearest_obstacle_distance": 5.502959728240967,
+            "collision": false
+        },
+        {
+            "timestep": 51,
+            "position": {
+                "x": 22.53219985961914,
+                "y": -0.061806704849004745,
+                "z": -6.184891223907471
+            },
+            "nearest_obstacle_distance": 5.014377117156982,
+            "collision": false
+        },
+        {
+            "timestep": 52,
+            "position": {
+                "x": 23.035808563232422,
+                "y": -0.06308422982692719,
+                "z": -6.188663959503174
+            },
+            "nearest_obstacle_distance": 5.83788537979126,
+            "collision": false
+        },
+        {
+            "timestep": 53,
+            "position": {
+                "x": 23.532276153564453,
+                "y": -0.0643475279211998,
+                "z": -6.196498394012451
+            },
+            "nearest_obstacle_distance": 5.604770183563232,
+            "collision": false
+        },
+        {
+            "timestep": 54,
+            "position": {
+                "x": 24.01174545288086,
+                "y": -0.06557527184486389,
+                "z": -6.196247100830078
+            },
+            "nearest_obstacle_distance": 5.6081013679504395,
+            "collision": false
+        },
+        {
+            "timestep": 55,
+            "position": {
+                "x": 24.468564987182617,
+                "y": -0.0667363777756691,
+                "z": -6.200259685516357
+            },
+            "nearest_obstacle_distance": 5.319632530212402,
+            "collision": false
+        },
+        {
+            "timestep": 56,
+            "position": {
+                "x": 24.961326599121094,
+                "y": -0.06798075884580612,
+                "z": -6.20458984375
+            },
+            "nearest_obstacle_distance": 5.5042805671691895,
+            "collision": false
+        },
+        {
+            "timestep": 57,
+            "position": {
+                "x": 25.469196319580078,
+                "y": -0.06926558911800385,
+                "z": -6.197321891784668
+            },
+            "nearest_obstacle_distance": 5.445460319519043,
+            "collision": false
+        },
+        {
+            "timestep": 58,
+            "position": {
+                "x": 25.963069915771484,
+                "y": -0.07051355391740799,
+                "z": -6.192341327667236
+            },
+            "nearest_obstacle_distance": 39.621490478515625,
+            "collision": false
+        },
+        {
+            "timestep": 59,
+            "position": {
+                "x": 26.463420867919922,
+                "y": -0.0717717781662941,
+                "z": -6.190303325653076
+            },
+            "nearest_obstacle_distance": 40.0,
+            "collision": false
+        },
+        {
+            "timestep": 60,
+            "position": {
+                "x": 26.944644927978516,
+                "y": -0.07298892736434937,
+                "z": -6.1801886558532715
+            },
+            "nearest_obstacle_distance": 5.825541973114014,
+            "collision": false
+        },
+        {
+            "timestep": 61,
+            "position": {
+                "x": 27.46354866027832,
+                "y": -0.07429663836956024,
+                "z": -6.168753623962402
+            },
+            "nearest_obstacle_distance": 6.004338264465332,
+            "collision": false
+        },
+        {
+            "timestep": 62,
+            "position": {
+                "x": 27.967836380004883,
+                "y": -0.07557845115661621,
+                "z": -6.151679039001465
+            },
+            "nearest_obstacle_distance": 5.927743911743164,
+            "collision": false
+        },
+        {
+            "timestep": 63,
+            "position": {
+                "x": 28.442638397216797,
+                "y": -0.07679224759340286,
+                "z": -6.1345720291137695
+            },
+            "nearest_obstacle_distance": 6.1560869216918945,
+            "collision": false
+        },
+        {
+            "timestep": 64,
+            "position": {
+                "x": 28.94933319091797,
+                "y": -0.0780845582485199,
+                "z": -6.1189165115356445
+            },
+            "nearest_obstacle_distance": 5.840245246887207,
+            "collision": false
+        },
+        {
+            "timestep": 65,
+            "position": {
+                "x": 29.424978256225586,
+                "y": -0.07930484414100647,
+                "z": -6.101511001586914
+            },
+            "nearest_obstacle_distance": 5.850782871246338,
+            "collision": false
+        },
+        {
+            "timestep": 66,
+            "position": {
+                "x": 29.88519859313965,
+                "y": -0.08049055933952332,
+                "z": -6.085972785949707
+            },
+            "nearest_obstacle_distance": 6.410521507263184,
+            "collision": false
+        },
+        {
+            "timestep": 67,
+            "position": {
+                "x": 30.329992294311523,
+                "y": -0.08164601027965546,
+                "z": -6.073901653289795
+            },
+            "nearest_obstacle_distance": 40.0,
+            "collision": false
+        },
+        {
+            "timestep": 68,
+            "position": {
+                "x": 30.824935913085938,
+                "y": -0.08294789493083954,
+                "z": -6.063187599182129
+            },
+            "nearest_obstacle_distance": 39.68848419189453,
+            "collision": false
+        },
+        {
+            "timestep": 69,
+            "position": {
+                "x": 31.293622970581055,
+                "y": -0.0842091515660286,
+                "z": -6.046497344970703
+            },
+            "nearest_obstacle_distance": 39.92596435546875,
+            "collision": false
+        },
+        {
+            "timestep": 70,
+            "position": {
+                "x": 31.724197387695312,
+                "y": -0.08539167046546936,
+                "z": -6.028234004974365
+            },
+            "nearest_obstacle_distance": 40.0,
+            "collision": false
+        },
+        {
+            "timestep": 71,
+            "position": {
+                "x": 32.189857482910156,
+                "y": -0.08669069409370422,
+                "z": -6.010947227478027
+            },
+            "nearest_obstacle_distance": 39.97463607788086,
+            "collision": false
+        },
+        {
+            "timestep": 72,
+            "position": {
+                "x": 32.64387512207031,
+                "y": -0.08798268437385559,
+                "z": -5.992315292358398
+            },
+            "nearest_obstacle_distance": 39.97853469848633,
+            "collision": false
+        }
+    ]
+}

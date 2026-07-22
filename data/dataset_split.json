@@ -1,0 +1,60 @@
+{
+    "type": "dataset.split",
+    "benchmark_version": "bench_v1",
+    "created_by": "Hussein",
+    "description": "Scenario dataset partition for the evaluation pipeline. Declares which scenario splits were actually executed by the evaluation harness. Splits not run are declared empty with justification rather than populated with synthetic data.",
+    "splits": {
+        "training": {
+            "status": "external",
+            "owner": "Cho Xin Yue / Tan Sie Yao",
+            "scenarios": [],
+            "note": "Training scenario definition and curriculum are owned by the DRL training team, not the evaluation harness. Refer to their training run manifests (checkpoint_manifest_*.json) for the training-phase scenario schedule."
+        },
+        "validation": {
+            "status": "not_executed",
+            "scenarios": [],
+            "note": "No dedicated validation-split evaluation was run in this pipeline. Model selection used the training team's best-checkpoint criterion (embedded in checkpoint filenames, e.g. sr0.82). The evaluation harness executed Test and Robustness splits only. This field is intentionally empty; it is not populated with placeholder data."
+        },
+        "test": {
+            "status": "executed",
+            "source_file": "data/benchmark_scenarios.json",
+            "scenarios": [
+                {
+                    "scenario_id": "SCN-OPEN-TS-001",
+                    "map_code": "T1_OpenUrbanGrid",
+                    "scenario_name": "Open Urban Grid",
+                    "difficulty": "Easy",
+                    "episodes": 30
+                },
+                {
+                    "scenario_id": "SCN-URB-TS-001",
+                    "map_code": "T2_MediumCityBlocks",
+                    "scenario_name": "Urban Canyon",
+                    "difficulty": "Medium",
+                    "episodes": 30
+                }
+            ],
+            "note": "Locked test set. Same scenarios evaluated across all six training runs for cross-run comparability."
+        },
+        "robustness": {
+            "status": "executed",
+            "source_file": "data/robustness_config.json",
+            "condition": "COND-WIND-HIGH",
+            "scenarios": [
+                {
+                    "scenario_id": "SCN-OPEN-TS-001",
+                    "map_code": "T1_OpenUrbanGrid",
+                    "wind_strength_mps": 6.0,
+                    "episodes": 30
+                },
+                {
+                    "scenario_id": "SCN-URB-TS-001",
+                    "map_code": "T2_MediumCityBlocks",
+                    "wind_strength_mps": 6.0,
+                    "episodes": 30
+                }
+            ],
+            "note": "Same test scenarios re-evaluated under forced 6.0 m/s wind. Results in data/robustness/."
+        }
+    }
+}

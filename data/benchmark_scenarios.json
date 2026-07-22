@@ -1,0 +1,27 @@
+{
+    "type": "benchmark.scenarios",
+    "benchmark_version": "bench_v1",
+    "source_scenario_file": "data/scenarios.json",
+    "created_by": "Hussein",
+    "description": "Locked benchmark test set for final PPO model evaluation across two AirSim environments.",
+    "locked_test_set": [
+        {
+            "scenario_id": "SCN-OPEN-TS-001",
+            "map_code": "T1_OpenUrbanGrid",
+            "scenario_name": "Open Urban Grid",
+            "split": "Test",
+            "difficulty": "Easy",
+            "num_episodes": 30,
+            "locked": true
+        },
+        {
+            "scenario_id": "SCN-URB-TS-001",
+            "map_code": "T2_MediumCityBlocks",
+            "scenario_name": "Urban Canyon",
+            "split": "Test",
+            "difficulty": "Medium",
+            "num_episodes": 30,
+            "locked": true
+        }
+    ]
+}

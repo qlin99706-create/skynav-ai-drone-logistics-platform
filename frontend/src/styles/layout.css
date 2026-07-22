@@ -1,0 +1,569 @@
+/* =========================
+   Main Layout Shell
+   React version: Topbar + Sidebar + Page Content
+========================= */
+
+.mk-container {
+  display: grid;
+  grid-template-rows: 64px 1fr;
+  grid-template-columns: 190px 1fr;
+  height: 100vh;
+  width: 100%;
+  transition: grid-template-columns 0.3s ease;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(0, 160, 255, 0.10), transparent 30%),
+    radial-gradient(circle at 86% 88%, rgba(0, 220, 190, 0.08), transparent 34%),
+    linear-gradient(135deg, #06111f, #081a2c 52%, #06111f);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.mk-container.collapsed {
+  grid-template-columns: 76px 1fr;
+}
+
+/* =========================
+   Top Bar
+========================= */
+
+.mk-top-bar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  background:
+    linear-gradient(135deg, rgba(8, 22, 42, 0.88), rgba(5, 15, 31, 0.78));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  border-bottom: 1px solid rgba(135, 205, 255, 0.16);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  position: relative;
+  z-index: 50;
+}
+
+.mk-top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.mk-top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mk-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  color: #ffffff;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.mk-logo-icon {
+  width: 28px;
+  height: 28px;
+  background-color: #00aaff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #06111f;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow:
+    0 8px 20px rgba(0, 170, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.mk-title {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.82);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================
+   Top Icons
+========================= */
+
+.mk-top-icon {
+  width: 32px;
+  height: 32px;
+  background: rgba(7, 22, 42, 0.62);
+  border: 1px solid rgba(150, 210, 255, 0.14);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  color: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.mk-top-icon:hover {
+  background: rgba(12, 34, 62, 0.72);
+  border-color: rgba(0, 200, 255, 0.28);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 24px rgba(0, 140, 255, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   Sidebar
+========================= */
+
+.mk-sidebar {
+  grid-column: 1;
+  grid-row: 2;
+  background:
+    linear-gradient(180deg, rgba(8, 22, 42, 0.90), rgba(5, 15, 31, 0.82));
+  border-right: 1px solid rgba(135, 205, 255, 0.14);
+  padding: 18px 10px;
+  overflow: visible;
+  position: relative;
+  z-index: 40;
+  box-shadow:
+    14px 0 36px rgba(0, 0, 0, 0.20),
+    inset 1px 0 0 rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.mk-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  white-space: normal;
+  line-height: 1.2;
+  min-height: 48px;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.68);
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  position: relative;
+}
+
+.mk-sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(150, 210, 255, 0.10);
+  color: #ffffff;
+}
+
+.mk-sidebar-item.active {
+  background:
+    linear-gradient(135deg, rgba(10, 40, 78, 0.92), rgba(6, 86, 110, 0.90));
+  color: #ffffff;
+  border: 1px solid rgba(120, 200, 255, 0.18);
+  box-shadow:
+    0 12px 26px rgba(0, 120, 255, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.mk-sidebar-icon {
+  width: 26px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(150, 210, 255, 0.10);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.mk-sidebar-item.active .mk-sidebar-icon {
+  background: rgba(0, 200, 255, 0.12);
+  border-color: rgba(0, 200, 255, 0.22);
+  box-shadow: 0 0 18px rgba(0, 160, 255, 0.10);
+}
+
+.mk-sidebar-text {
+  transition: opacity 0.2s ease, width 0.2s ease;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Collapsed sidebar */
+
+.mk-container.collapsed .mk-sidebar {
+  padding: 18px 8px;
+}
+
+.mk-container.collapsed .mk-sidebar-item {
+  justify-content: center;
+  padding: 12px 0;
+  gap: 0;
+}
+
+.mk-container.collapsed .mk-sidebar-text {
+  display: none;
+}
+
+.mk-container.collapsed .mk-sidebar-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+}
+
+/* =========================
+   Sidebar Tooltip
+   Shows module name when sidebar is collapsed
+========================= */
+
+.mk-container.collapsed .mk-sidebar-item::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  min-width: max-content;
+  max-width: 260px;
+  padding: 9px 13px;
+
+  background:
+    linear-gradient(160deg, rgba(8, 22, 42, 0.96), rgba(5, 15, 31, 0.92)),
+    radial-gradient(circle at top left, rgba(0, 180, 255, 0.16), transparent 42%);
+  border: 1px solid rgba(135, 205, 255, 0.22);
+  border-radius: 10px;
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 9999;
+
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s ease;
+}
+
+.mk-container.collapsed .mk-sidebar-item::before {
+  content: '';
+  position: absolute;
+  left: calc(100% + 7px);
+  top: 50%;
+  transform: translateY(-50%);
+
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent rgba(135, 205, 255, 0.22) transparent transparent;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 9999;
+
+  transition:
+    opacity 0.18s ease,
+    visibility 0.18s ease;
+}
+
+.mk-container.collapsed .mk-sidebar-item:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+.mk-container.collapsed .mk-sidebar-item:hover::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================
+   React Page Content
+   This replaces old iframeId
+========================= */
+
+.mk-page-content {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(0, 160, 255, 0.08), transparent 26%),
+    linear-gradient(135deg, #06111f, #081a2c 58%, #06111f);
+}
+
+/* =========================
+   Modal
+========================= */
+
+.mk-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(3, 10, 18, 0.76);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.mk-modal.active {
+  display: flex;
+}
+
+.mk-modal-content {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 26px;
+  width: 80%;
+  max-width: 420px;
+  background:
+    linear-gradient(160deg, rgba(8, 22, 42, 0.88), rgba(5, 15, 31, 0.78)),
+    radial-gradient(circle at top left, rgba(0, 180, 255, 0.11), transparent 42%);
+  border: 1px solid rgba(150, 210, 255, 0.16);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+.mk-modal-content::before {
+  content: "";
+  position: absolute;
+  top: -35%;
+  left: -25%;
+  width: 78%;
+  height: 78%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 62%);
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.mk-modal-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mk-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.mk-modal-title {
+  font-size: 18px;
+  font-weight: 750;
+  color: #ffffff;
+}
+
+.mk-modal-close {
+  width: 32px;
+  height: 32px;
+  background: rgba(7, 22, 42, 0.62);
+  border: 1px solid rgba(150, 210, 255, 0.14);
+  border-radius: 10px;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.25s ease;
+}
+
+.mk-modal-close:hover {
+  background: rgba(12, 34, 62, 0.72);
+  border-color: rgba(0, 200, 255, 0.25);
+}
+
+.mk-modal-body {
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.6;
+}
+
+.mk-modal-body h3 {
+  color: #ffffff !important;
+}
+
+.mk-modal-body p {
+  margin-bottom: 10px;
+}
+
+.mk-modal-body strong {
+  color: #17cfff;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 1200px) {
+  .mk-title {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .mk-container {
+    grid-template-columns: 76px 1fr;
+  }
+
+  .mk-sidebar {
+    padding: 18px 8px;
+  }
+
+  .mk-sidebar-item {
+    justify-content: center;
+    padding: 12px 0;
+    gap: 0;
+  }
+
+  .mk-sidebar-text {
+    display: none;
+  }
+
+  .mk-top-bar {
+    padding: 0 14px;
+  }
+
+  .mk-top-bar-left {
+    gap: 12px;
+  }
+
+  .mk-logo {
+    font-size: 15px;
+  }
+
+  .mk-title {
+    display: none;
+  }
+
+  .mk-sidebar-item::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-6px);
+    min-width: max-content;
+    max-width: 240px;
+    padding: 9px 13px;
+
+    background:
+      linear-gradient(160deg, rgba(8, 22, 42, 0.96), rgba(5, 15, 31, 0.92)),
+      radial-gradient(circle at top left, rgba(0, 180, 255, 0.16), transparent 42%);
+    border: 1px solid rgba(135, 205, 255, 0.22);
+    border-radius: 10px;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 9999;
+
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease,
+      visibility 0.18s ease;
+  }
+
+  .mk-sidebar-item::before {
+    content: '';
+    position: absolute;
+    left: calc(100% + 7px);
+    top: 50%;
+    transform: translateY(-50%);
+
+    border-width: 6px;
+    border-style: solid;
+    border-color: transparent rgba(135, 205, 255, 0.22) transparent transparent;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 9999;
+
+    transition:
+      opacity 0.18s ease,
+      visibility 0.18s ease;
+  }
+
+  .mk-sidebar-item:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  .mk-sidebar-item:hover::before {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Shared main-content vertical scrollbar */
+
+.mk-page-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 170, 255, 0.78) rgba(7, 22, 42, 0.38);
+}
+
+.mk-page-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.mk-page-content::-webkit-scrollbar-track {
+  background: rgba(7, 22, 42, 0.38);
+  border-radius: 999px;
+}
+
+.mk-page-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 170, 255, 0.78);
+  border-radius: 999px;
+}
+
+.mk-page-content::-webkit-scrollbar-thumb:hover {
+  background: #00aaff;
+}

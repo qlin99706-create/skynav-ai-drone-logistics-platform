@@ -1,0 +1,53 @@
+{
+  "type": "observation.latest",
+  "run_id": "REF-T1-001",
+  "scenario_id": "SCN-OPEN-TS-001",
+  "episode_id": "EP-T1-REF-001",
+  "timestep": 4,
+  "timestamp": "2026-07-04T03:31:33.163426+00:00",
+  "drone_id": "Drone1",
+  "position": {
+    "x": 0.32980501651763916,
+    "y": -0.004902868065983057,
+    "z": -5.450921058654785
+  },
+  "linear_velocity": {
+    "x": 0.17353738844394684,
+    "y": -0.000868823379278183,
+    "z": -0.05756855010986328
+  },
+  "orientation": {
+    "roll": -0.004344116896390915,
+    "pitch": 1.1513710021972656,
+    "yaw": -0.2868517113665739
+  },
+  "angular_velocity": {
+    "x": 4.389173409435898e-05,
+    "y": 0.024736136198043823,
+    "z": -0.002156678820028901,
+    "unit": "rad/s"
+  },
+  "nearest_obstacle_distance": 39.9842529296875,
+  "goal_delta": {
+    "x": 32.31407010555267,
+    "y": -0.08307981630787253,
+    "z": -0.5413942337036133
+  },
+  "wind": {
+    "x": 0.06077682226896286,
+    "y": -0.8976614475250244,
+    "z": -0.07094395160675049,
+    "unit": "m/s"
+  },
+  "collision": false,
+  "sensor": {
+    "gps_noise": 0.0,
+    "lidar_available": true,
+    "camera_available": true
+  },
+  "max_steps": 73,
+  "active_map_code": "T1",
+  "simulation_ended": false,
+  "simulation_running": true
+}ue
+}

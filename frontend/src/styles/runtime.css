@@ -1,0 +1,653 @@
+.runtime-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212;
+  color: #ffffff;
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+.runtime-page .mk-main-content {
+  padding: 14px 16px;
+  background-color: #121212;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.runtime-page .mk-page-header {
+  margin-bottom: 16px;
+}
+
+.runtime-page .mk-page-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.runtime-page .mk-page-subtitle {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.runtime-page .mk-search-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.runtime-page .mk-search-input {
+  flex: 1;
+  min-width: 220px;
+  max-width: 380px;
+  padding: 10px 12px;
+  background-color: #2a2a2a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.runtime-page .mk-search-input:focus {
+  outline: none;
+  border-color: #00aaff;
+}
+
+.runtime-page .mk-search-btn {
+  padding: 9px 18px;
+  background-color: #00aaff;
+  border: none;
+  border-radius: 6px;
+  color: #121212;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.runtime-page .mk-search-btn:hover {
+  background-color: #0099dd;
+}
+
+.runtime-page .mk-data-table {
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid #2e2e2e;
+}
+
+.runtime-page .mk-table-header,
+.runtime-page .mk-table-row {
+  display: grid;
+  grid-template-columns:
+    34px
+    1.1fr
+    0.65fr
+    1.05fr
+    0.7fr
+    1.15fr
+    0.75fr
+    0.95fr;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  align-items: center;
+}
+
+.runtime-page .mk-table-header {
+  background-color: #2a2a2a;
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.runtime-page .mk-table-row {
+  padding: 10px 12px;
+  border-bottom: 1px solid #333;
+  font-size: 12px;
+}
+
+.runtime-page .mk-table-row:last-child {
+  border-bottom: none;
+}
+
+.runtime-page .mk-table-row:hover {
+  background-color: #252525;
+}
+
+.runtime-page .mk-table-header > div,
+.runtime-page .mk-table-row > div {
+  min-width: 0;
+  word-break: break-word;
+}
+
+.runtime-page .mk-table-checkbox {
+  width: 18px;
+  height: 18px;
+  background-color: #2a2a2a;
+  border: 1px solid #555;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.runtime-page .mk-table-checkbox.checked {
+  background-color: #00aaff;
+  border-color: #00aaff;
+  color: #121212;
+}
+
+.runtime-page .mk-severity-critical {
+  color: #ff4444;
+  font-weight: 600;
+}
+
+.runtime-page .mk-severity-high {
+  color: #ff8800;
+  font-weight: 600;
+}
+
+.runtime-page .mk-severity-medium {
+  color: #ffb300;
+  font-weight: 600;
+}
+
+.runtime-page .mk-severity-low {
+  color: #00ff00;
+  font-weight: 600;
+}
+
+.runtime-page .mk-status-active {
+  color: #ff4444;
+  font-weight: 500;
+}
+
+.runtime-page .mk-status-resolved {
+  color: #00ff00;
+  font-weight: 500;
+}
+
+.runtime-page .mk-status-ignored {
+  color: #888;
+  font-weight: 500;
+}
+
+.runtime-page .mk-table-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.runtime-page .mk-table-action-btn {
+  padding: 4px 8px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background-color: #333;
+  cursor: pointer;
+  font-size: 11px;
+  transition: background-color 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.runtime-page .mk-table-action-btn:hover {
+  background-color: #444;
+}
+
+.runtime-page .mk-table-action-btn:active {
+  transform: scale(0.98);
+}
+
+.runtime-page .mk-table-action-btn.view {
+  border-color: #00aaff;
+  color: #00aaff;
+}
+
+.runtime-page .mk-table-action-btn.resolve {
+  border-color: #00ff00;
+  color: #00ff00;
+}
+
+.runtime-page .mk-table-action-btn.ignore {
+  border-color: #888;
+  color: #888;
+}
+
+.runtime-page .mk-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.runtime-page .mk-pagination-info {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.runtime-page .mk-pagination-controls {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.runtime-page .mk-pagination-btn {
+  padding: 6px 10px;
+  background-color: #333;
+  border: 1px solid #555;
+  border-radius: 6px;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.2s;
+}
+
+.runtime-page .mk-pagination-btn:hover {
+  background-color: #444;
+}
+
+.runtime-page .mk-pagination-btn.active {
+  background-color: #00aaff;
+  border-color: #00aaff;
+  color: #121212;
+  font-weight: 600;
+}
+
+.runtime-page .mk-pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.runtime-page .mk-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.runtime-page .mk-modal.active {
+  display: flex;
+}
+
+.runtime-page .mk-modal-content {
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  padding: 20px;
+  width: 80%;
+  max-width: 600px;
+  position: relative;
+}
+
+.runtime-page .mk-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.runtime-page .mk-modal-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.runtime-page .mk-modal-close {
+  width: 30px;
+  height: 30px;
+  background-color: #333;
+  border: none;
+  border-radius: 4px;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.runtime-page .mk-modal-body {
+  color: #ccc;
+  line-height: 1.7;
+}
+
+.runtime-page .mk-modal-body p {
+  margin-bottom: 10px;
+}
+
+.runtime-page .mk-modal-body strong {
+  color: #00aaff;
+}
+
+@media (max-width: 768px) {
+  .runtime-page .mk-main-content {
+    padding: 10px;
+  }
+
+  .runtime-page .mk-page-title {
+    font-size: 18px;
+  }
+
+  .runtime-page .mk-search-btn {
+    width: 100%;
+  }
+}
+
+/* =========================
+   Runtime background upgrade
+   Match Dashboard visual style
+   Only visual style, no layout / logic changes
+========================= */
+
+.runtime-page {
+  background-color: #06111f;
+  background-image:
+    linear-gradient(135deg, rgba(4, 12, 24, 0.82), rgba(5, 18, 34, 0.72)),
+    radial-gradient(circle at 18% 22%, rgba(0, 150, 255, 0.12), transparent 34%),
+    radial-gradient(circle at 78% 18%, rgba(0, 220, 180, 0.08), transparent 30%),
+    url("/assets/images/b0e5209e-aead-476c-a11c-8029ee2ab7e7.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.runtime-page .mk-main-content {
+  background:
+    linear-gradient(135deg, rgba(4, 12, 24, 0.72), rgba(5, 18, 34, 0.56)),
+    radial-gradient(circle at 24% 16%, rgba(0, 150, 255, 0.10), transparent 34%),
+    radial-gradient(circle at 82% 80%, rgba(0, 220, 180, 0.08), transparent 32%);
+  min-height: 100%;
+}
+
+/* Main runtime panels */
+.runtime-page .mk-data-table,
+.runtime-page .mk-pagination,
+.runtime-page .mk-modal-content {
+  background:
+    linear-gradient(160deg, rgba(8, 22, 42, 0.86), rgba(5, 15, 31, 0.76)),
+    radial-gradient(circle at top left, rgba(0, 180, 255, 0.10), transparent 38%);
+  border: 1px solid rgba(135, 205, 255, 0.16);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+/* Table header */
+.runtime-page .mk-table-header {
+  background:
+    linear-gradient(135deg, rgba(8, 22, 42, 0.88), rgba(5, 15, 31, 0.76));
+  border-bottom: 1px solid rgba(135, 205, 255, 0.14);
+}
+
+/* Table rows */
+.runtime-page .mk-table-row {
+  background: rgba(7, 22, 42, 0.44);
+  border-bottom: 1px solid rgba(135, 205, 255, 0.12);
+}
+
+.runtime-page .mk-table-row:hover {
+  background: rgba(12, 34, 62, 0.72);
+}
+
+/* Search input */
+.runtime-page .mk-search-input {
+  background: rgba(7, 22, 42, 0.62);
+  border: 1px solid rgba(150, 210, 255, 0.13);
+  color: #ffffff;
+}
+
+.runtime-page .mk-search-input:focus {
+  border-color: #00aaff;
+  box-shadow: 0 0 0 2px rgba(0, 170, 255, 0.14);
+}
+
+/* Checkbox */
+.runtime-page .mk-table-checkbox {
+  background: rgba(7, 22, 42, 0.72);
+  border: 1px solid rgba(150, 210, 255, 0.22);
+}
+
+.runtime-page .mk-table-checkbox.checked {
+  background-color: #00aaff;
+  border-color: #00aaff;
+  color: #06111f;
+}
+
+/* Pagination buttons */
+.runtime-page .mk-pagination-btn {
+  background: rgba(7, 22, 42, 0.72);
+  border: 1px solid rgba(150, 210, 255, 0.16);
+  color: #ffffff;
+}
+
+.runtime-page .mk-pagination-btn:hover {
+  background: rgba(12, 34, 62, 0.82);
+}
+
+.runtime-page .mk-pagination-btn.active {
+  background: #00aaff;
+  border-color: #00aaff;
+  color: #06111f;
+}
+
+/* Search button keeps Dashboard primary blue */
+.runtime-page .mk-search-btn {
+  background: #00aaff;
+  border-color: #00aaff;
+  color: #06111f;
+}
+
+.runtime-page .mk-search-btn:hover {
+  background: #0099dd;
+}
+
+/* Modal */
+.runtime-page .mk-modal-content {
+  background:
+    linear-gradient(160deg, rgba(8, 22, 42, 0.92), rgba(5, 15, 31, 0.86)),
+    radial-gradient(circle at top left, rgba(0, 180, 255, 0.10), transparent 38%);
+}
+
+.runtime-page .mk-modal-close {
+  background: rgba(7, 22, 42, 0.72);
+  border: 1px solid rgba(150, 210, 255, 0.16);
+}
+
+.runtime-page .mk-modal-body strong {
+  color: #00aaff;
+}
+
+/* Runtime alert table additions */
+
+.runtime-page .mk-run-select {
+  min-width: 260px;
+  padding: 10px 12px;
+  border: 1px solid rgba(150, 210, 255, 0.16);
+  border-radius: 6px;
+  outline: none;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  background: rgba(7, 22, 42, 0.62);
+}
+
+.runtime-page .mk-run-select:focus {
+  border-color: #00aaff;
+  box-shadow: 0 0 0 2px rgba(0, 170, 255, 0.14);
+}
+
+.runtime-page .mk-run-select option {
+  color: #ffffff;
+  background: #111f33;
+}
+
+.runtime-page .mk-report-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.runtime-page .mk-report-summary-card {
+  min-height: 92px;
+  padding: 14px 16px;
+  border: 1px solid rgba(135, 205, 255, 0.16);
+  border-radius: 10px;
+  background:
+    linear-gradient(160deg, rgba(8, 22, 42, 0.86), rgba(5, 15, 31, 0.76)),
+    radial-gradient(circle at top left, rgba(0, 180, 255, 0.1), transparent 38%);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.runtime-page .mk-report-summary-label {
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.runtime-page .mk-report-summary-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.runtime-page .mk-data-table {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.runtime-page .mk-table-header,
+.runtime-page .mk-table-row {
+  grid-template-columns:
+    minmax(160px, 1.25fr)
+    minmax(65px, 0.55fr)
+    minmax(75px, 0.65fr)
+    minmax(70px, 0.6fr)
+    minmax(150px, 1.15fr)
+    minmax(105px, 0.85fr)
+    minmax(110px, 0.9fr)
+    minmax(85px, 0.65fr);
+  min-width: 1030px;
+}
+
+.runtime-page .mk-alert-collision {
+  color: #ff6666;
+  font-weight: 700;
+}
+
+.runtime-page .mk-alert-oob {
+  color: #ffb347;
+  font-weight: 700;
+}
+
+.runtime-page .mk-alert-timeout {
+  color: #ffe066;
+  font-weight: 700;
+}
+
+.runtime-page .mk-alert-default {
+  color: #b7c9db;
+  font-weight: 600;
+}
+
+.runtime-page .mk-empty-message {
+  padding: 10px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.runtime-page .mk-error-message {
+  padding: 10px;
+  color: #ff9696;
+}
+
+@media (max-width: 900px) {
+  .runtime-page .mk-report-summary-grid {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .runtime-page .mk-report-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .runtime-page .mk-run-select {
+    width: 100%;
+  }
+}
+
+/* Remove horizontal scrollbar from Runtime alert table */
+
+.runtime-page .mk-data-table {
+  overflow-x: hidden;
+}
+
+.runtime-page .mk-table-header,
+.runtime-page .mk-table-row {
+  min-width: 0;
+  width: 100%;
+  grid-template-columns:
+    1.25fr
+    0.55fr
+    0.65fr
+    0.65fr
+    1.2fr
+    0.9fr
+    0.9fr
+    0.65fr;
+}
+
+.runtime-page .mk-table-header > div,
+.runtime-page .mk-table-row > div {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Search feedback */
+
+.runtime-page .mk-search-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 18px;
+  margin: -5px 0 12px;
+  padding-left: 2px;
+  font-size: 12px;
+  color: rgba(214, 232, 248, 0.72);
+}
+
+.runtime-page .mk-search-feedback-loading {
+  color: #00bfff;
+}
+
+.runtime-page .mk-search-btn:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+.runtime-page .mk-search-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(0, 191, 255, 0.28);
+  border-top-color: #00bfff;
+  border-radius: 50%;
+  animation: runtime-search-spin 0.75s linear infinite;
+}
+
+@keyframes runtime-search-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

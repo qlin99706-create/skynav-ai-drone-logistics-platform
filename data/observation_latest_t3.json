@@ -3,23 +3,23 @@
   "run_id": "RUN-T3-001",
   "scenario_id": "SCN-URB-TR-003",
   "episode_id": "EP-T3-001",
-  "timestep": 9,
+  "timestep": 18,
   "timestamp": "2026-06-08T09:36:54.174713+00:00",
   "drone_id": "Drone-Alpha",
   "position": {
-    "x": 16.30172348022461,
-    "y": 2.4375321865081787,
-    "z": -4.050960063934326
+    "x": 33.61698913574219,
+    "y": 5.064469337463379,
+    "z": -3.001028060913086
   },
   "linear_velocity": {
-    "x": 2.0622425079345703,
-    "y": 0.3089280128479004,
-    "z": 0.12761354446411133
+    "x": 0.8169898986816406,
+    "y": 0.1590738296508789,
+    "z": 0.02941727638244629
   },
   "orientation": {
-    "roll": 1.544640064239502,
-    "pitch": -2.5522708892822266,
-    "yaw": 8.519669290740373
+    "roll": 0.7953691482543945,
+    "pitch": -0.5883455276489258,
+    "yaw": 11.018047406802179
   },
   "angular_velocity": {
     "x": -0.8097805380821228,
@@ -27,11 +27,11 @@
     "z": -0.049417536705732346,
     "unit": "rad/s"
   },
-  "nearest_obstacle_distance": 21.00655271584578,
+  "nearest_obstacle_distance": 5.871255464101436,
   "goal_delta": {
-    "x": 17.315265655517578,
-    "y": 2.6269371509552,
-    "z": 1.0499320030212402
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
   },
   "wind": {
     "x": -0.17190369963645935,
@@ -39,7 +39,7 @@
     "z": 0.1137145459651947,
     "unit": "m/s"
   },
-  "collision": false,
+  "collision": true,
   "sensor": {
     "gps_noise": 0.0,
     "lidar_available": false,
@@ -47,6 +47,6 @@
   },
   "max_steps": 18,
   "active_map_code": "T3",
-  "simulation_ended": false,
-  "simulation_running": true
+  "simulation_ended": true,
+  "simulation_running": false
 }

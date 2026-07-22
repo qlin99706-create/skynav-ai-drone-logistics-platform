@@ -1,0 +1,79 @@
+{
+  "type": "checkpoint.manifest",
+  "run_id": "RUN-20260626-0332",
+  "model_version": "ppo_v1",
+  "checkpoints": [
+    {
+      "episode": 40,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep40.pt",
+      "reward_mean": -384.71,
+      "success_rate": 0.5
+    },
+    {
+      "episode": 80,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep80.pt",
+      "reward_mean": -23.39,
+      "success_rate": 0.575
+    },
+    {
+      "episode": 120,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep120.pt",
+      "reward_mean": 582.68,
+      "success_rate": 0.775
+    },
+    {
+      "episode": 160,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep160.pt",
+      "reward_mean": 629.37,
+      "success_rate": 0.8
+    },
+    {
+      "episode": 200,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep200.pt",
+      "reward_mean": 647.85,
+      "success_rate": 0.7
+    },
+    {
+      "episode": 240,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep240.pt",
+      "reward_mean": 778.27,
+      "success_rate": 0.875
+    },
+    {
+      "episode": 280,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep280.pt",
+      "reward_mean": 988.93,
+      "success_rate": 1.0
+    },
+    {
+      "episode": 320,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep320.pt",
+      "reward_mean": 958.34,
+      "success_rate": 0.95
+    },
+    {
+      "episode": 360,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep360.pt",
+      "reward_mean": 772.46,
+      "success_rate": 0.9
+    },
+    {
+      "episode": 400,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep400.pt",
+      "reward_mean": 771.17,
+      "success_rate": 0.925
+    },
+    {
+      "episode": 440,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep440.pt",
+      "reward_mean": 770.57,
+      "success_rate": 0.925
+    },
+    {
+      "episode": 480,
+      "checkpoint_path": "models/RUN-20260626-0332_ppo_v1_ep480.pt",
+      "reward_mean": 855.76,
+      "success_rate": 0.95
+    }
+  ]
+}
